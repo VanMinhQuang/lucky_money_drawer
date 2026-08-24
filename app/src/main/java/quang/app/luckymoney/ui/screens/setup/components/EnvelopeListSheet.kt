@@ -39,89 +39,82 @@ import quang.app.luckymoney.utils.MoneyUtils
 /** .sheet-overlay + .sheet — danh sách phong bao gộp theo mệnh giá (key = số tiền). */
 @Composable
 internal fun EnvelopeListSheet(
-    visible: Boolean,
     groups: List<Pair<Long, Int>>,
     totalCount: Int,
     totalAmount: Long,
     onDismiss: () -> Unit
 ) {
-    if (!visible) return
-
-    Box(
+    Column(
         modifier = Modifier
-            .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.55f))
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null
-            ) { onDismiss() }
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
+            .background(Brush.verticalGradient(listOf(Color(0xFF7A1418), LxColors.BgMid)))
+            .border(
+                width = 1.5.dp,
+                color = LxColors.Gold.copy(alpha = 0.3f),
+                shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+            )
+            .padding(horizontal = 22.dp, vertical = 14.dp)
+            .padding(bottom = 24.dp)
     ) {
-        Column(
+        // Handle giả để trông tự nhiên hơn khi dùng dragHandle = null
+        Box(
             modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .heightIn(max = 560.dp)
-                .clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp))
-                .background(Brush.verticalGradient(listOf(Color(0xFF7A1418), LxColors.BgMid)))
-                .border(
-                    width = 1.5.dp,
-                    color = LxColors.Gold.copy(alpha = 0.4f),
-                    shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)
-                )
-                .padding(horizontal = 22.dp, vertical = 14.dp)
-        ) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .padding(bottom = 14.dp)
-                    .size(width = 40.dp, height = 4.dp)
-                    .clip(RoundedCornerShape(2.dp))
-                    .background(LxColors.Cream.copy(alpha = 0.3f))
-            )
+                .align(Alignment.CenterHorizontally)
+                .padding(bottom = 12.dp)
+                .size(width = 36.dp, height = 4.dp)
+                .clip(RoundedCornerShape(2.dp))
+                .background(LxColors.Cream.copy(alpha = 0.2f))
+        )
+        Text(
+            "Danh sách phong bao",
+            fontSize = 18.sp, 
+            fontWeight = FontWeight.Bold, 
+            color = LxColors.GoldLight,
+            modifier = Modifier.align(Alignment.CenterHorizontally).padding(bottom = 16.dp)
+        )
+
+        if (groups.isEmpty()) {
             Text(
-                "Danh sách phong bao",
-                fontSize = 16.sp, fontWeight = FontWeight.Bold, color = LxColors.GoldLight,
-                modifier = Modifier.align(Alignment.CenterHorizontally).padding(bottom = 12.dp)
+                "Chưa có phong bao nào được chuẩn bị.",
+                fontSize = 14.sp, 
+                color = LxColors.Cream.copy(alpha = 0.6f),
+                modifier = Modifier.align(Alignment.CenterHorizontally).padding(vertical = 32.dp)
             )
-
-            if (groups.isEmpty()) {
-                Text(
-                    "Chưa có phong bao nào được chuẩn bị.",
-                    fontSize = 13.5.sp, color = LxColors.Cream.copy(alpha = 0.6f),
-                    modifier = Modifier.align(Alignment.CenterHorizontally).padding(vertical = 24.dp)
-                )
-            } else {
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(groups) { (amount, count) -> SheetRow(amount, count) }
-                }
+        } else {
+            LazyColumn(
+                modifier = Modifier.heightIn(max = 400.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(groups) { (amount, count) -> SheetRow(amount, count) }
             }
+        }
 
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 14.dp)
-                    .height(1.dp)
-                    .background(LxColors.Gold.copy(alpha = 0.25f))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 20.dp)
+                .height(1.dp)
+                .background(LxColors.Gold.copy(alpha = 0.25f))
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text("Tổng cộng: $totalCount phong bao", fontSize = 14.sp, color = LxColors.Cream.copy(alpha = 0.85f))
+            Text(
+                "${MoneyUtils.groupThousands(totalAmount.toString())} ₫",
+                fontSize = 16.sp, fontWeight = FontWeight.Bold, color = LxColors.GoldLight
             )
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text("Tổng cộng: $totalCount phong bao", fontSize = 13.5.sp, color = LxColors.Cream.copy(alpha = 0.85f))
-                Text(
-                    "${MoneyUtils.groupThousands(totalAmount.toString())} ₫",
-                    fontSize = 15.sp, fontWeight = FontWeight.Bold, color = LxColors.GoldLight
-                )
-            }
+        }
 
-            Button(
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
-                shape = RoundedCornerShape(999.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = LxColors.Cream.copy(alpha = 0.08f))
-            ) {
-                Text("Đóng", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = LxColors.Cream)
-            }
+        Button(
+            onClick = onDismiss,
+            modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
+            shape = RoundedCornerShape(999.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = LxColors.Cream.copy(alpha = 0.1f))
+        ) {
+            Text("Đóng", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = LxColors.Cream)
         }
     }
 }

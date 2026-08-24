@@ -1,5 +1,6 @@
 package quang.app.luckymoney.ui.screens.setup
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
@@ -13,7 +14,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -27,6 +31,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -63,11 +68,20 @@ import quang.app.luckymoney.ui.theme.TetRedDeep
  * [SetupEnvelopeViewModel] chỉ biết "đang ở bước nào" ([EnvelopeCyclePhase]) — phần việc cần
  * đo vị trí pixel thật (bay vào túi, phóng to từ góc ra giữa) bắt buộc phải nằm ở lớp UI này.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SetupEnvelopeScreen(viewModel: SetupEnvelopeViewModel = viewModel()) {
+fun SetupEnvelopeScreen(
+    viewModel: SetupEnvelopeViewModel = viewModel(),
+    onBack: () -> Unit = {}
+) {
     val uiState by viewModel.uiState.collectAsState()
     val density = LocalDensity.current
     val focusRequester = remember { FocusRequester() }
+
+    BackHandler {
+        viewModel.resetData()
+        onBack()
+    }
 
     // ---------------- animation drivers (thuộc lớp UI vì cần đo pixel thật) ----------------
     val flapRotation = remember { Animatable(0f) }
@@ -84,9 +98,10 @@ fun SetupEnvelopeScreen(viewModel: SetupEnvelopeViewModel = viewModel()) {
     val bagFlipDx = remember { Animatable(0f) }
     val bagFlipDy = remember { Animatable(0f) }
     val bagFlipScale = remember { Animatable(1f) }
+    var bagOverlayAlpha by remember { mutableStateOf(0f) } // Thêm alpha để tránh giật hình ban đầu
     var smallBagHidden by remember { mutableStateOf(false) }
+    val sheetState = rememberModalBottomSheetState()
 
-    // ---------------- phase -> animation ----------------
     LaunchedEffect(uiState.phase) {
         when (uiState.phase) {
             EnvelopeCyclePhase.CLOSED -> Unit // chờ ViewModel tự chuyển sang OPENING sau 500ms
@@ -137,28 +152,45 @@ fun SetupEnvelopeScreen(viewModel: SetupEnvelopeViewModel = viewModel()) {
         }
     }
 
-    // ---------------- finish flow: ẩn UI nhập liệu trước, rồi mới cho túi bay vào giữa ----------------
     LaunchedEffect(uiState.finishing) {
         if (!uiState.finishing) return@LaunchedEffect
-        delay(420) // khớp với animation fade-out của topbar/hint/stage
+        
+        // Bắt đầu phase chuẩn bị túi bay
+        delay(420) // Đợi các thành phần khác fade out
+        
         val small = moneyBagRect
         if (small != null) {
             smallBagHidden = true
-            delay(16) // đợi 1 khung hình để túi to trong FinishOverlay được đo kích thước
+            // Bật overlay túi to nhưng để alpha = 0 để đo kích thước mà không bị hiện giật ở giữa
+            bagOverlayAlpha = 0.01f 
+            
+            delay(32) // Đợi 2 frames để onGloballyPositioned của túi to chạy
+            
             val big = bigBagRect
             if (big != null) {
                 val scaleRatio = small.width / big.width
                 val dx = small.center.x - big.center.x
                 val dy = small.center.y - big.center.y
+                
+                // Snap tới vị trí túi nhỏ ngay lập tức
                 bagFlipDx.snapTo(dx)
                 bagFlipDy.snapTo(dy)
                 bagFlipScale.snapTo(scaleRatio)
-                launch { bagFlipDx.animateTo(0f, tween(700, easing = CubicBezierEasing(0.3f, 1.1f, 0.3f, 1f))) }
-                launch { bagFlipDy.animateTo(0f, tween(700, easing = CubicBezierEasing(0.3f, 1.1f, 0.3f, 1f))) }
-                bagFlipScale.animateTo(1f, tween(700, easing = CubicBezierEasing(0.3f, 1.1f, 0.3f, 1f)))
+                
+                // Giờ mới hiện túi lên
+                bagOverlayAlpha = 1f
+                
+                // Animate về giữa và phóng to
+                launch { 
+                    bagFlipDx.animateTo(0f, tween(800, easing = CubicBezierEasing(0.34f, 1.56f, 0.64f, 1f))) 
+                }
+                launch { 
+                    bagFlipDy.animateTo(0f, tween(800, easing = CubicBezierEasing(0.34f, 1.56f, 0.64f, 1f))) 
+                }
+                bagFlipScale.animateTo(1f, tween(800, easing = CubicBezierEasing(0.34f, 1.56f, 0.64f, 1f)))
             }
         }
-        delay(700)
+        delay(800)
         viewModel.onBagFlipAnimDone()
     }
 
@@ -177,6 +209,10 @@ fun SetupEnvelopeScreen(viewModel: SetupEnvelopeViewModel = viewModel()) {
                 shakeTrigger = uiState.finishShakeTrigger,
                 hidden = uiState.finishing,
                 onFinishClick = viewModel::onFinishTap,
+                onBackClick = {
+                    viewModel.resetData()
+                    onBack()
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 26.dp, start = 22.dp, end = 22.dp)
@@ -277,13 +313,6 @@ fun SetupEnvelopeScreen(viewModel: SetupEnvelopeViewModel = viewModel()) {
                 .zIndex(8f)
         )
 
-        EnvelopeListSheet(
-            visible = uiState.sheetVisible,
-            groups = uiState.groupedEnvelopes,
-            totalCount = uiState.totalCount,
-            totalAmount = uiState.totalAmount,
-            onDismiss = viewModel::onSheetClose
-        )
 
         FinishOverlay(
             visible = uiState.finishing,
@@ -294,8 +323,31 @@ fun SetupEnvelopeScreen(viewModel: SetupEnvelopeViewModel = viewModel()) {
             totalAmount = uiState.totalAmount,
             onBagPositioned = { bigBagRect = it.boundsInRoot() },
             onHandOutClick = viewModel::onHandOutTap,
-            modifier = Modifier.zIndex(15f)
+            onBagClick = viewModel::onBagTap,
+            modifier = Modifier
+                .zIndex(15f)
+                .graphicsLayer { alpha = bagOverlayAlpha }
         )
+
+
+        if (uiState.sheetVisible) {
+            ModalBottomSheet(
+                onDismissRequest = {
+                    viewModel.onSheetClose()
+                },
+                sheetState = sheetState,
+                containerColor = Color.Transparent,
+                dragHandle = null
+            ) {
+                EnvelopeListSheet(
+                    groups = uiState.groupedEnvelopes,
+                    totalCount = uiState.totalCount,
+                    totalAmount = uiState.totalAmount,
+                    onDismiss = viewModel::onSheetClose
+                )
+            }
+        }
+
     }
 }
 

@@ -177,11 +177,6 @@ fun StuffLiXiScreen(viewModel: StuffLiXiViewModel = viewModel()) {
                     .fillMaxWidth()
                     .padding(top = 26.dp, start = 22.dp, end = 22.dp)
             )
-            StuffHintText(
-                text = uiState.hintText,
-                hidden = uiState.finishing,
-                modifier = Modifier.fillMaxWidth().padding(top = 10.dp)
-            )
 
             Box(
                 modifier = Modifier

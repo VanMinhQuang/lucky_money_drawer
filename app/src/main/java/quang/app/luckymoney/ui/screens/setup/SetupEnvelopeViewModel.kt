@@ -103,4 +103,11 @@ class SetupEnvelopeViewModel: ViewModel(){
         showToast("Chúc mừng năm mới! 🎉")
     }
 
+    fun resetData() {
+        _uiState.value = SetupEnvelopeState()
+        viewModelScope.launch {
+            delay(500.milliseconds)
+            _uiState.update { it.copy(phase = EnvelopeCyclePhase.OPENING) }
+        }
+    }
 }

@@ -46,13 +46,7 @@ internal fun StuffTopBar(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = "Phong bao đã chuẩn bị: $count",
-            fontFamily = BeVietnamProFontFamily,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Medium,
-            color = StuffColors.Cream.copy(alpha = 0.7f)
-        )
+
         Text(
             text = "Hoàn tất",
             fontFamily = BeVietnamProFontFamily,
