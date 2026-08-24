@@ -4,25 +4,29 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation3.runtime.NavEntry
+
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
-import com.example.lixitet.ui.WelcomeScreen
+import quang.app.luckymoney.ui.components.GlobalToastHost
 import quang.app.luckymoney.ui.navigation.NavRoute
 import quang.app.luckymoney.ui.screens.SelectionScreen
 import quang.app.luckymoney.ui.screens.SetupAmountScreen
 import quang.app.luckymoney.ui.screens.SetupCountScreen
 import quang.app.luckymoney.ui.screens.ShuffleScreen
+import quang.app.luckymoney.ui.screens.setup.SetupEnvelopeScreen
+import quang.app.luckymoney.ui.screens.welcome.WelcomeScreen
 import quang.app.luckymoney.ui.theme.LuckyMoneyTheme
 import quang.app.luckymoney.ui.viewmodel.MainViewModel
 
@@ -34,20 +38,15 @@ class MainActivity : ComponentActivity() {
             LuckyMoneyTheme {
                 val viewModel: MainViewModel = viewModel()
                 val uiState by viewModel.uiState.collectAsState()
-                val backStack = remember { mutableStateListOf<NavRoute>(NavRoute.Welcome) }
-                
-                NavDisplay(
-                    backStack = backStack,
-                    onBack = { 
-                        if (backStack.size > 1) {
-                            backStack.removeAt(backStack.size - 1) 
-                        } else {
-                            finish()
-                        }
-                    },
-                    entryProvider = { key ->
-                        when (key) {
-                            NavRoute.Welcome -> NavEntry(key) {
+
+                val backStack = rememberNavBackStack(NavRoute.Welcome)
+
+                Box(modifier = Modifier.fillMaxSize()) {
+                    NavDisplay(
+                        backStack = backStack,
+                        onBack = { backStack.removeLastOrNull() },
+                        entryProvider = entryProvider {
+                            entry<NavRoute.Welcome> {
                                 WelcomeScreen(
                                     onStartClick = {
                                         viewModel.resetSetup()
@@ -55,16 +54,15 @@ class MainActivity : ComponentActivity() {
                                     }
                                 )
                             }
-                            NavRoute.SetupCount -> NavEntry(key) {
-                                SetupCountScreen(
-                                    onConfirm = { count ->
-                                        viewModel.setEnvelopeCount(count)
-                                        backStack.add(NavRoute.SetupAmount)
-                                    },
-                                    onBack = { backStack.removeAt(backStack.size - 1) }
+
+                            entry<NavRoute.SetupCount> {
+                                SetupEnvelopeScreen(
+
                                 )
                             }
-                            NavRoute.SetupAmount -> NavEntry(key) {
+
+
+                            entry<NavRoute.SetupAmount> {
                                 SetupAmountScreen(
                                     currentIndex = uiState.currentSetupIndex,
                                     total = uiState.envelopeCount,
@@ -74,30 +72,29 @@ class MainActivity : ComponentActivity() {
                                     onComplete = {
                                         backStack.add(NavRoute.Shuffle)
                                     },
-                                    onBack = { backStack.removeAt(backStack.size - 1) }
+                                    onBack = { backStack.removeLastOrNull() }
                                 )
                             }
-                            NavRoute.Shuffle -> NavEntry(key) {
+
+                            entry<NavRoute.Shuffle> {
                                 ShuffleScreen(
                                     onShuffleComplete = {
                                         viewModel.shuffleEnvelopes()
-                                        backStack.removeAt(backStack.size - 1)
+                                        // Thay Shuffle bằng Selection trong stack — không cho back về Shuffle
+                                        backStack.removeLastOrNull()
                                         backStack.add(NavRoute.Selection)
                                     }
                                 )
                             }
-                            NavRoute.Selection -> NavEntry(key) {
+
+                            entry<NavRoute.Selection> {
                                 SelectionScreen(
                                     envelopeCount = uiState.envelopeCount,
                                     shuffledAmounts = uiState.shuffledAmounts,
                                     openedIndices = uiState.openedIndices,
                                     fullyRevealedIndices = uiState.fullyRevealedIndices,
-                                    onOpen = { index ->
-                                        viewModel.openEnvelope(index)
-                                    },
-                                    onReveal = { index ->
-                                        viewModel.revealEnvelope(index)
-                                    },
+                                    onOpen = { index -> viewModel.openEnvelope(index) },
+                                    onReveal = { index -> viewModel.revealEnvelope(index) },
                                     onReset = {
                                         viewModel.resetSetup()
                                         backStack.clear()
@@ -106,8 +103,14 @@ class MainActivity : ComponentActivity() {
                                 )
                             }
                         }
-                    }
-                )
+                    )
+
+                    GlobalToastHost(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .padding(bottom = 18.dp)
+                    )
+                }
             }
         }
     }

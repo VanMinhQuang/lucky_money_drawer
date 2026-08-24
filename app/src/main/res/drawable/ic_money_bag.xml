@@ -1,0 +1,72 @@
+<!--
+  Túi tiền lì xì — vector drawable tĩnh (thay cho vẽ bằng Canvas/Kotlin).
+
+  Đặt file này vào: app/src/main/res/drawable/ic_money_bag.xml
+  Dùng trong Compose:  painterResource(R.drawable.ic_money_bag)
+
+  Toạ độ giữ đúng viewBox 100x112 như bản vẽ Canvas trước đây, chỉ chuyển
+  circle/ellipse của Canvas sang path (A = elliptical arc) vì Vector
+  Drawable không có phần tử <circle>/<ellipse> như SVG, chỉ có <path>.
+  Màu dùng phẳng (flat) thay vì gradient để tương thích rộng nhất
+  (gradient trong Vector Drawable cần aapt:attr + API 24+, phức tạp hơn
+  cần thiết cho một icon nhỏ như thế này).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="112dp"
+    android:viewportWidth="100"
+    android:viewportHeight="112">
+
+    <!-- thân túi -->
+    <path
+        android:pathData="M50,20 C32,20 23,31 25,42 C12,47 6,63 10,79 C14,97 30,106 50,106 C70,106 86,97 90,79 C94,63 88,47 75,42 C77,31 68,20 50,20 Z"
+        android:fillColor="#C1272D"
+        android:strokeColor="#E8B84B"
+        android:strokeWidth="2.5" />
+
+    <!-- bóng miệng túi -->
+    <path
+        android:pathData="M35,24 A15,7 0 1,0 65,24 A15,7 0 1,0 35,24 Z"
+        android:fillColor="#5C0C10"
+        android:fillAlpha="0.5" />
+
+    <!-- 3 đồng xu ló ra miệng túi -->
+    <path
+        android:pathData="M31,15 A10,10 0 1,0 51,15 A10,10 0 1,0 31,15 Z"
+        android:fillColor="#E8B84B"
+        android:strokeColor="#8E181D"
+        android:strokeWidth="1.5" />
+    <path
+        android:pathData="M50,14 A9,9 0 1,0 68,14 A9,9 0 1,0 50,14 Z"
+        android:fillColor="#E8B84B"
+        android:strokeColor="#8E181D"
+        android:strokeWidth="1.5" />
+    <path
+        android:pathData="M42,8 A8,8 0 1,0 58,8 A8,8 0 1,0 42,8 Z"
+        android:fillColor="#E8B84B"
+        android:strokeColor="#8E181D"
+        android:strokeWidth="1.5" />
+
+    <!-- lỗ vuông đồng xu cổ (đồng xu trên cùng), đã xoay 45° -->
+    <path
+        android:pathData="M50,3.05 L54.95,8 L50,12.95 L45.05,8 Z"
+        android:fillColor="#8E181D" />
+
+    <!-- dây rút quanh cổ túi -->
+    <path
+        android:pathData="M28,33 A22,7 0 1,0 72,33 A22,7 0 1,0 28,33 Z"
+        android:fillColor="#00000000"
+        android:strokeColor="#E8B84B"
+        android:strokeWidth="2.5" />
+
+    <!-- đồng xu cổ lớn ở bụng túi -->
+    <path
+        android:pathData="M38,63 A12,12 0 1,0 62,63 A12,12 0 1,0 38,63 Z"
+        android:fillColor="#C1272D"
+        android:strokeColor="#E8B84B"
+        android:strokeWidth="2" />
+    <path
+        android:pathData="M50,57.34 L55.66,63 L50,68.66 L44.34,63 Z"
+        android:fillColor="#E8B84B" />
+
+</vector>

@@ -20,9 +20,13 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import quang.app.luckymoney.R
 import quang.app.luckymoney.ui.theme.PrimaryButtonGradient
 import quang.app.luckymoney.ui.theme.TetButtonText
 import quang.app.luckymoney.ui.theme.TetGold
@@ -93,7 +97,11 @@ fun AppButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     isLoading: Boolean = false,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    contentPadding: PaddingValues = PaddingValues(
+        horizontal = 24.dp,
+        vertical = 16.dp
+    )
 ) {
     // Pulsing glow animation (inspired by WelcomeScreen design)
     val infiniteTransition = rememberInfiniteTransition(label = "AppButtonGlow")
@@ -110,13 +118,13 @@ fun AppButton(
     Box(
         modifier = modifier
             .fillMaxWidth(0.88f)
-            .heightIn(min = 58.dp),
+            .wrapContentHeight(),
         contentAlignment = Alignment.Center
     ) {
         // Outer Glow Layer
         Box(
             modifier = Modifier
-                .matchParentSize()
+                .wrapContentSize()
                 .graphicsLayer {
                     alpha = pulseAlpha
                     scaleX = 1.06f
@@ -137,16 +145,16 @@ fun AppButton(
             shape = RoundedCornerShape(999.dp),
             color = Color.Transparent,
             modifier = Modifier
-                .fillMaxSize()
                 .clip(RoundedCornerShape(999.dp))
+                .fillMaxWidth()
                 .background(PrimaryButtonGradient)
                 .shimmerEffect()
                 .border(1.5.dp, TetGold.copy(alpha = 0.5f), RoundedCornerShape(999.dp))
         ) {
             Row(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 24.dp),
+                    .fillMaxWidth()
+                    .padding(contentPadding),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center
             ) {
@@ -344,27 +352,29 @@ fun FallingBlossomSystem(
         }
     }
 
+    val blossomPainter = rememberVectorPainter(ImageVector.vectorResource(id = R.drawable.ic_mai_blossom))
+    val blossomTint = remember(color) { ColorFilter.tint(color) }
+
     Canvas(modifier = modifier.fillMaxSize()) {
         val width = size.width
         val height = size.height
-        
+
         petals.forEach { petal ->
             val yProgress = (petal.yOffset + time * petal.speed) % 1.0f
             val y = yProgress * height
-            
+
             // Add some horizontal swinging
             val xSwing = Math.sin(time.toDouble() * petal.swingFrequency * Math.PI * 2 + petal.yOffset * 10).toFloat() * petal.swingAmplitude.dp.toPx()
             val x = (petal.xOffset * width) + xSwing
-            
+            val blossomSize = petal.size.dp.toPx() * 2f
+
             withTransform({
                 translate(x, y)
                 rotate(petal.rotationSpeed * time + (yProgress * 360f))
             }) {
-                drawRoundRect(
-                    color = color.copy(alpha = petal.opacity),
-                    size = Size(petal.size.dp.toPx(), (petal.size * 1.2f).dp.toPx()),
-                    cornerRadius = CornerRadius(petal.size.dp.toPx() / 2)
-                )
+                with(blossomPainter) {
+                    draw(size = Size(blossomSize, blossomSize), alpha = petal.opacity, colorFilter = blossomTint)
+                }
             }
         }
     }

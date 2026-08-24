@@ -21,7 +21,8 @@ private val DarkColorScheme = darkColorScheme(
     onPrimary = Color.Black,
     onSecondary = Color.White,
     onBackground = TetGold,
-    onSurface = TetGold
+    onSurface = TetGold,
+
 )
 
 private val LightColorScheme = lightColorScheme(

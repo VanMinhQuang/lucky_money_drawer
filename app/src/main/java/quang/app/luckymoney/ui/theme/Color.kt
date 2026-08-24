@@ -11,7 +11,7 @@ val TetDeepRed = Color(0xFF6B0000)
 val TetDarkestRed = Color(0xFF3D0000)
 val TetBlackRed = Color(0xFF1A0000)
 val TetShadowRed = Color(0xFF2A0000)
-
+val TetRedDeep = Color(0xFF6E0F14)
 val TetGold = Color(0xFFFFD700) // Premium Gold
 val TetGoldDark = Color(0xFFB8860B) // Darker Gold/Bronze
 val TetTextWhite = Color(0xFFFFFFFF)
@@ -70,3 +70,26 @@ val SelectionBackground = Brush.radialGradient(
     0.60f to TetDeepRed,
     1.0f to TetBlackRed
 )
+
+// Lì Xì envelope + toast accent palette (welcome + setup screens)
+object LxColors {
+    val Gold = Color(0xFFE8B84B)
+    val GoldLight = Color(0xFFFFE9A8)
+    val Cream = Color(0xFFFFF6E8)
+    val Mai = Color(0xFFFFCF3F)
+    val ToastBg = Color(0xE1140404)
+
+    val BgMid = Color(0xFF4A0A0E)
+    val BgBottom = Color(0xFF35070A)
+
+    val EnvBack1 = Color(0xFF5C0C10)
+    val EnvBack2 = Color(0xFF8E181D)
+    val FrontTop = Color(0xFFE4432B)
+    val FrontBottom = Color(0xFFA81E24)
+    val FlapGradTop = Color(0xFFC1272D)
+    val FlapGradBottom = Color(0xFF8E181D)
+    val BillTop = Color(0xFFC1272D)
+    val BillBottom = Color(0xFF7E1418)
+    val CtaText = Color(0xFF4A1004)
+    val BagCoinBottom = Color(0xFFB9852A)
+}

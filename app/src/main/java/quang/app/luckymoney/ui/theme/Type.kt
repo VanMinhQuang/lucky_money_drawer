@@ -23,6 +23,8 @@ val NotoSerifDisplay = FontFamily(
     Font(googleFont = GoogleFont("Noto Serif Display"), fontProvider = provider)
 )
 
+val BalooFontFamily: FontFamily = FontFamily.Default // TODO: "Baloo 2"
+
 // Set of Material typography styles to start with
 val Typography = Typography(
     displayLarge = TextStyle(

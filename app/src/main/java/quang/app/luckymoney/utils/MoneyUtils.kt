@@ -40,4 +40,11 @@ object MoneyUtils {
     fun formatCurrency(amount: Int): String {
         return "%,dđ".format(amount).replace(',', '.')
     }
+
+    /**
+     * Groups a raw digit string into thousands with "." separators.
+     * Example: "1234567" -> "1.234.567"
+     */
+    fun groupThousands(digits: String): String =
+        digits.reversed().chunked(3).joinToString(".").reversed()
 }
