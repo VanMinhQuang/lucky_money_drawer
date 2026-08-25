@@ -1,0 +1,28 @@
+<!--
+  Huy hiệu đồng xu cổ trang trí mặt sau thẻ — thay cho việc chỉ dựa vào
+  glyph chữ Hán "囍" (vốn phụ thuộc font hệ thống, hiển thị không đồng nhất
+  giữa các thiết bị). Motif đồng xu tròn + lỗ vuông ở giữa vốn đã được
+  dùng nhất quán trong app (con dấu trên nắp phong bao, đồng xu túi tiền).
+
+  Đặt vào: app/src/main/res/drawable/ic_tet_medallion.xml
+  Dùng trong Compose: painterResource(R.drawable.ic_tet_medallion)
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+
+    <!-- vòng ngoài đồng xu -->
+    <path
+        android:pathData="M2,20 A18,18 0 1,0 38,20 A18,18 0 1,0 2,20 Z"
+        android:fillColor="#E8B84B"
+        android:strokeColor="#8E181D"
+        android:strokeWidth="1.5" />
+
+    <!-- lỗ vuông ở giữa (đặc trưng đồng xu cổ) -->
+    <path
+        android:pathData="M20,13 L27,20 L20,27 L13,20 Z"
+        android:fillColor="#7E1418" />
+
+</vector>

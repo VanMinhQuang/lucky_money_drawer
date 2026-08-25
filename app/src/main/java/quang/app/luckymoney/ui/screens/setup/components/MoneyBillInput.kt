@@ -20,6 +20,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,8 +40,10 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.zIndex
 import quang.app.luckymoney.ui.theme.BalooFontFamily
+import quang.app.luckymoney.ui.theme.LuckyMoneyTheme
 import quang.app.luckymoney.ui.theme.LxColors
 
 /**
@@ -111,17 +114,8 @@ private fun BillInner(
 
             Row(verticalAlignment = Alignment.Bottom) {
                 val fieldValue = TextFieldValue(text = displayText, selection = TextRange(displayText.length))
-                Box(modifier = Modifier.width(120.dp), contentAlignment = Alignment.CenterEnd) {
-                    if (displayText.isEmpty()) {
-                        Text(
-                            "0",
-                            fontFamily = BalooFontFamily,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 23.sp,
-                            color = LxColors.GoldLight.copy(alpha = 0.35f),
-                            textAlign = TextAlign.Right
-                        )
-                    }
+                Box(modifier = Modifier.width(120.dp), contentAlignment = Alignment.Center) {
+
                     BasicTextField(
                         value = fieldValue,
                         onValueChange = { onValueChange(it.text) },
@@ -137,14 +131,22 @@ private fun BillInner(
                         cursorBrush = SolidColor(LxColors.GoldLight),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
                         keyboardActions = KeyboardActions(onDone = { onConfirmKey() }),
-                        modifier = Modifier.fillMaxSize().focusRequester(focusRequester)
+                        modifier = Modifier.fillMaxSize().focusRequester(focusRequester),
+                        decorationBox = { innerTextField ->
+                            Row(verticalAlignment = Alignment.Top, modifier = Modifier.padding(top = 10.dp)) {
+                                Box(modifier = Modifier.weight(1f)) {
+                                    innerTextField()
+                                }
+                                Text(
+                                    " ₫", fontSize = 15.sp, fontWeight = FontWeight.Bold,
+                                    color = LxColors.GoldLight.copy(alpha = 0.85f)
+                                )
+                            }
+                        }
                     )
                 }
                 Spacer(Modifier.width(4.dp))
-                Text(
-                    "₫", fontSize = 15.sp, fontWeight = FontWeight.Bold,
-                    color = LxColors.GoldLight.copy(alpha = 0.85f)
-                )
+
             }
 
             Text(
@@ -175,6 +177,23 @@ private fun BillDiagonalPattern(modifier: Modifier = Modifier) {
                 strokeWidth = stripe * 0.4f
             )
             offset += stripe
+        }
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFF9A0000)
+@Composable
+private fun MoneyBillInputPreview() {
+    LuckyMoneyTheme {
+        Box(modifier = Modifier.size(StuffGeo.CardWidth, StuffGeo.CardHeight)) {
+            MoneyBillInput(
+                offsetDp = StuffGeo.OpenOffset,
+                displayText = "500,000",
+                editable = true,
+                focusRequester = remember { FocusRequester() },
+                onValueChange = {},
+                onConfirmKey = {}
+            )
         }
     }
 }

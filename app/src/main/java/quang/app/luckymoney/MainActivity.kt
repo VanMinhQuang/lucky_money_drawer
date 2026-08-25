@@ -1,7 +1,6 @@
 package quang.app.luckymoney
 
 import android.os.Bundle
-import android.view.WindowInsetsController
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -27,8 +26,7 @@ import quang.app.luckymoney.ui.components.GlobalToastHost
 import quang.app.luckymoney.ui.navigation.NavRoute
 import quang.app.luckymoney.ui.screens.SelectionScreen
 import quang.app.luckymoney.ui.screens.SetupAmountScreen
-import quang.app.luckymoney.ui.screens.SetupCountScreen
-import quang.app.luckymoney.ui.screens.ShuffleScreen
+import quang.app.luckymoney.ui.screens.shuffle.ShuffleScreen
 import quang.app.luckymoney.ui.screens.setup.SetupEnvelopeScreen
 import quang.app.luckymoney.ui.screens.welcome.WelcomeScreen
 import quang.app.luckymoney.ui.theme.LuckyMoneyTheme
@@ -62,7 +60,12 @@ class MainActivity : ComponentActivity() {
 
                             entry<NavRoute.SetupCount> {
                                 SetupEnvelopeScreen(
-                                    onBack = { backStack.removeLastOrNull() }
+                                    onBack = { backStack.removeLastOrNull() },
+                                    onStartClick = { envelopes ->
+                                        viewModel.setEnvelopes(envelopes = envelopes)
+
+                                        backStack.add(NavRoute.Shuffle)
+                                    }
                                 )
                             }
 

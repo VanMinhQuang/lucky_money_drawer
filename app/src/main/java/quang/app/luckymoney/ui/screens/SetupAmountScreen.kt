@@ -57,20 +57,7 @@ fun SetupAmountScreen(
                 modifier = Modifier.height(240.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Envelope(
-                    isOpen = isAnimating || isAllDone,
-                    label = if (isAllDone) "XONG!" else "Lì Xì"
-                ) {
-                    androidx.compose.animation.AnimatedVisibility(
-                        visible = isAnimating,
-                        enter = slideInVertically { it } + fadeIn(),
-                        exit = slideOutVertically { -it } + fadeOut()
-                    ) {
-                        MoneyBill(
-                            amount = amountText
-                        )
-                    }
-                }
+
             }
 
             Spacer(modifier = Modifier.height(48.dp))

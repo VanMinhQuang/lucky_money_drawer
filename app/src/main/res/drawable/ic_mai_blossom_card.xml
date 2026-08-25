@@ -1,0 +1,22 @@
+<!--
+  Hoa mai 5 cánh trang trí mặt trước thẻ — thay cho emoji 🌸 (hiển thị
+  không đồng nhất giữa các hệ điều hành/font emoji khác nhau).
+  Cùng thiết kế với cánh hoa mai rơi ở màn nền (5 hình tròn + nhuỵ giữa).
+
+  Đặt vào: app/src/main/res/drawable/ic_mai_blossom_card.xml
+  Dùng trong Compose: painterResource(R.drawable.ic_mai_blossom_card)
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+
+    <path android:pathData="M10,4 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z" android:fillColor="#FFCF3F" />
+    <path android:pathData="M16.3,7.5 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z" android:fillColor="#FFCF3F" />
+    <path android:pathData="M14,14.5 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z" android:fillColor="#FFCF3F" />
+    <path android:pathData="M6,14.5 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z" android:fillColor="#FFCF3F" />
+    <path android:pathData="M3.7,7.5 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z" android:fillColor="#FFCF3F" />
+    <path android:pathData="M10,10 m-2.4,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0 Z" android:fillColor="#B9852A" />
+
+</vector>

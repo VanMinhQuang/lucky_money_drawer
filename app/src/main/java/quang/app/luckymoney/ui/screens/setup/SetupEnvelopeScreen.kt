@@ -72,7 +72,8 @@ import quang.app.luckymoney.ui.theme.TetRedDeep
 @Composable
 fun SetupEnvelopeScreen(
     viewModel: SetupEnvelopeViewModel = viewModel(),
-    onBack: () -> Unit = {}
+    onBack: () -> Unit = {},
+    onStartClick: (List<StuffedEnvelope>) -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val density = LocalDensity.current
@@ -100,7 +101,9 @@ fun SetupEnvelopeScreen(
     val bagFlipScale = remember { Animatable(1f) }
     var bagOverlayAlpha by remember { mutableStateOf(0f) } // Thêm alpha để tránh giật hình ban đầu
     var smallBagHidden by remember { mutableStateOf(false) }
-    val sheetState = rememberModalBottomSheetState()
+    val sheetState = rememberModalBottomSheetState(
+        skipPartiallyExpanded = true
+    )
 
     LaunchedEffect(uiState.phase) {
         when (uiState.phase) {
@@ -322,7 +325,7 @@ fun SetupEnvelopeScreen(
             totalCount = uiState.totalCount,
             totalAmount = uiState.totalAmount,
             onBagPositioned = { bigBagRect = it.boundsInRoot() },
-            onHandOutClick = viewModel::onHandOutTap,
+            onHandOutClick = { onStartClick(viewModel.uiState.value.envelopes) },
             onBagClick = viewModel::onBagTap,
             modifier = Modifier
                 .zIndex(15f)

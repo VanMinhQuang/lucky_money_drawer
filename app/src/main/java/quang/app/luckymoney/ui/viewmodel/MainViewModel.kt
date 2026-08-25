@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import quang.app.luckymoney.ui.screens.setup.StuffedEnvelope
 
 data class AppState(
     val envelopeCount: Int = 0,
@@ -12,25 +13,22 @@ data class AppState(
     val currentSetupIndex: Int = 0,
     val shuffledAmounts: List<Long> = emptyList(),
     val openedIndices: Set<Int> = emptySet(),
-    val fullyRevealedIndices: Set<Int> = emptySet()
-) {
-    val isSetupComplete: Boolean get() = envelopeCount > 0 && currentSetupIndex >= envelopeCount
-    val allOpened: Boolean get() = envelopeCount > 0 && openedIndices.size == envelopeCount
-}
+    val fullyRevealedIndices: Set<Int> = emptySet(),
+
+    val envelopes: List<StuffedEnvelope> = emptyList()
+)
 
 class MainViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(AppState())
     val uiState: StateFlow<AppState> = _uiState.asStateFlow()
 
-    fun setEnvelopeCount(count: Int) {
-        _uiState.update { 
-            it.copy(
-                envelopeCount = count,
-                envelopeAmounts = List(count) { 0L },
-                currentSetupIndex = 0,
-                shuffledAmounts = emptyList(),
-                openedIndices = emptySet(),
-                fullyRevealedIndices = emptySet()
+
+
+    fun setEnvelopes(envelopes: List<StuffedEnvelope>) {
+        _uiState.update { state ->
+            state.copy(
+                envelopes = envelopes,
+                envelopeCount = envelopes.size
             )
         }
     }
@@ -53,7 +51,9 @@ class MainViewModel : ViewModel() {
             state.copy(
                 shuffledAmounts = state.envelopeAmounts.shuffled(),
                 openedIndices = emptySet(),
-                fullyRevealedIndices = emptySet()
+                fullyRevealedIndices = emptySet(),
+                envelopes = state.envelopes.shuffled()
+
             )
         }
     }

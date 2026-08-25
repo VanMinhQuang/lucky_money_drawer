@@ -83,7 +83,7 @@ internal fun EnvelopeListSheet(
             )
         } else {
             LazyColumn(
-                modifier = Modifier.heightIn(max = 400.dp),
+                modifier = Modifier.height(320.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 items(groups) { (amount, count) -> SheetRow(amount, count) }

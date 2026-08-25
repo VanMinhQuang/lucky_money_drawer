@@ -1,0 +1,41 @@
+<!--
+  Toàn bộ mặt sau lá thiệp gộp thành MỘT vector drawable — thay vì dựng
+  bằng nhiều lớp Box/Canvas/Image lồng nhau trong Compose. Dùng đơn giản
+  hơn nhiều: chỉ cần 1 Image(painterResource(...)) là xong.
+
+  Đặt vào: app/src/main/res/drawable/ic_card_back.xml
+  Dùng trong Compose: painterResource(R.drawable.ic_card_back)
+
+  viewBox 82x124 khớp đúng tỉ lệ CardsGeo.CardWidth x CardsGeo.CardHeight.
+  Màu dùng phẳng (flat) thay vì gradient để tương thích rộng nhất.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="82dp"
+    android:height="124dp"
+    android:viewportWidth="82"
+    android:viewportHeight="124">
+
+    <!-- khối thẻ bo góc -->
+    <path
+        android:pathData="M11,1 L71,1 A10,10 0 0,1 81,11 L81,113 A10,10 0 0,1 71,123 L11,123 A10,10 0 0,1 1,113 L1,11 A10,10 0 0,1 11,1 Z"
+        android:fillColor="#9C2023"
+        android:strokeColor="#E8B84B"
+        android:strokeWidth="2" />
+
+    <!-- vệt sáng chéo nhẹ trang trí -->
+    <path android:pathData="M-10,120 L55,-10" android:strokeColor="#FFE9A8" android:strokeAlpha="0.08" android:strokeWidth="16" />
+    <path android:pathData="M20,134 L92,-6" android:strokeColor="#FFE9A8" android:strokeAlpha="0.06" android:strokeWidth="12" />
+
+    <!-- huy hiệu đồng xu cổ ở giữa -->
+    <path android:pathData="M25,62 A16,16 0 1,0 57,62 A16,16 0 1,0 25,62 Z" android:fillColor="#E8B84B" android:strokeColor="#7E1418" android:strokeWidth="1.2" android:fillAlpha="0.85" />
+    <path android:pathData="M41,53.2 L49.8,62 L41,70.8 L32.2,62 Z" android:fillColor="#7E1418" android:fillAlpha="0.85" />
+
+    <!-- huy hiệu nhỏ góc trên-trái -->
+    <path android:pathData="M7,16 A9,9 0 1,0 25,16 A9,9 0 1,0 7,16 Z" android:fillColor="#E8B84B" android:fillAlpha="0.55" />
+    <path android:pathData="M16,11 L21,16 L16,21 L11,16 Z" android:fillColor="#7E1418" android:fillAlpha="0.55" />
+
+    <!-- huy hiệu nhỏ góc dưới-phải -->
+    <path android:pathData="M57,108 A9,9 0 1,0 75,108 A9,9 0 1,0 57,108 Z" android:fillColor="#E8B84B" android:fillAlpha="0.55" />
+    <path android:pathData="M66,103 L71,108 L66,113 L61,108 Z" android:fillColor="#7E1418" android:fillAlpha="0.55" />
+
+</vector>

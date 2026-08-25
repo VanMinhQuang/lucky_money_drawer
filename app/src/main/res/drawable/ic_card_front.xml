@@ -1,0 +1,21 @@
+<!--
+  Khung mặt trước lá thiệp (chỉ hình khối bo góc + viền) — chữ lời chúc
+  và icon hoa mai vẫn để Compose vẽ đè lên trên vì nội dung đó thay đổi
+  theo từng thiệp, không thể "đóng cứng" vào ảnh tĩnh được.
+
+  Đặt vào: app/src/main/res/drawable/ic_card_front.xml
+  Dùng trong Compose: painterResource(R.drawable.ic_card_front)
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="82dp"
+    android:height="124dp"
+    android:viewportWidth="82"
+    android:viewportHeight="124">
+
+    <path
+        android:pathData="M11,1 L71,1 A10,10 0 0,1 81,11 L81,113 A10,10 0 0,1 71,123 L11,123 A10,10 0 0,1 1,113 L1,11 A10,10 0 0,1 11,1 Z"
+        android:fillColor="#FFEFD9"
+        android:strokeColor="#E8B84B"
+        android:strokeWidth="2" />
+
+</vector>
