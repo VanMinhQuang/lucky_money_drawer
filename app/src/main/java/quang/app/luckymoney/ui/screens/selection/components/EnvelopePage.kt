@@ -20,12 +20,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import quang.app.luckymoney.ui.screens.selection.EnvelopeSelectionUiState
 import quang.app.luckymoney.ui.screens.selection.EnvelopeSelectionViewModel
 import quang.app.luckymoney.ui.theme.BeVietnamPro
 import quang.app.luckymoney.ui.theme.LxColors
+import quang.app.luckymoney.utils.AudioManager
 import kotlin.time.Duration.Companion.milliseconds
 
 private const val PEEK_DP = -48
@@ -44,6 +46,8 @@ fun EnvelopePage(page: Int,
                  onRequestNext: (() -> Unit)?,
                  modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
+    val audioManager = remember { AudioManager.getInstance(context) }
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
 
@@ -75,6 +79,7 @@ fun EnvelopePage(page: Int,
     fun handleDragReleased() {
         scope.launch {
             if (dragAnim.value <= completeThresholdPx) {
+                audioManager.playSfx("success")
                 dragAnim.animateTo(maxPullPx, tween(450, easing = settleEasing))
                 delay(460.milliseconds)
                 viewModel.onMoneyRevealed(page)
@@ -91,7 +96,7 @@ fun EnvelopePage(page: Int,
         HintText(text = uiState.hintText)
 
         Box(
-            modifier = Modifier.weight(1f).fillMaxWidth().padding(bottom = 100.dp),
+            modifier = Modifier.weight(1f).fillMaxWidth(),
             contentAlignment = Alignment.Center
         ) {
             EnvelopeSelectionStage(
@@ -101,11 +106,25 @@ fun EnvelopePage(page: Int,
                 flapRotationDeg = flapRotation.value,
                 dragOffsetPx = dragAnim.value,
                 formattedAmount = uiState.formattedAmount,
-                onOpenTap = { viewModel.onEnvelopeTapped(page) },
+                onOpenTap = {
+                    audioManager.playSfx("pop")
+                    viewModel.onEnvelopeTapped(page)
+                },
                 onDrag = { deltaPx ->
                     scope.launch {
-                        val next = (dragAnim.value + deltaPx).coerceIn(maxPullPx, hiddenY)
+                        audioManager.playSfx("pull")
+                        val resistance = 0.3f
+                        val next = (dragAnim.value + (deltaPx * resistance)).coerceIn(maxPullPx, hiddenY)
                         dragAnim.snapTo(next)
+
+                        // Tính toán progress rung: 0% tại peekY, 100% tại maxPull
+                        val progress = if (peekYPx != maxPullPx) {
+                            ((dragAnim.value - peekYPx) / (maxPullPx - peekYPx)).coerceIn(0f, 1f)
+                        } else 0f
+                        if (progress > 0f) {
+                            // Tăng cường độ rung lên gấp đôi để cảm giác kéo mạnh mẽ hơn
+                            audioManager.vibratePull(progress * 2.0f)
+                        }
                     }
                 },
                 onDragReleased = ::handleDragReleased
@@ -115,7 +134,10 @@ fun EnvelopePage(page: Int,
         ResultCaption(
             visible = uiState.revealed,
             formattedAmount = uiState.formattedAmount,
-            onReplay = onRequestNext,
+            onReplay = {
+                audioManager.playSfx("pop")
+                onRequestNext?.invoke()
+            },
             modifier = Modifier.padding(horizontal = 20.dp)
         )
     }

@@ -49,6 +49,7 @@ import androidx.compose.ui.util.lerp
 import androidx.compose.ui.zIndex
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -60,6 +61,7 @@ import quang.app.luckymoney.ui.screens.welcome.components.EyebrowText
 import quang.app.luckymoney.ui.theme.LxColors
 import quang.app.luckymoney.ui.theme.TetRedDeep
 import quang.app.luckymoney.ui.viewmodel.MainViewModel
+import quang.app.luckymoney.utils.AudioManager
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -71,6 +73,8 @@ fun EnvelopeSelectionScreen(
     mainViewModel: MainViewModel = hiltViewModel(),
     onReset: () -> Unit
 ) {
+    val context = LocalContext.current
+    val audioManager = remember { AudioManager.getInstance(context) }
     val pageStates by viewModel.pageStates.collectAsStateWithLifecycle()
     val mainUiState by mainViewModel.uiState.collectAsStateWithLifecycle()
 
@@ -141,6 +145,7 @@ fun EnvelopeSelectionScreen(
             ) {
                 TextButton(
                     onClick = {
+                        audioManager.playSfx("pop")
                         viewModel.resetSelection()
                         onReset()
                     },

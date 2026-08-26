@@ -6,7 +6,16 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.collectAsState
@@ -49,10 +58,36 @@ class MainActivity : ComponentActivity() {
 
                 val backStack = rememberNavBackStack(NavRoute.Welcome)
 
-                Box(modifier = Modifier.fillMaxSize()) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(MaterialTheme.colorScheme.background)
+                ) {
                     NavDisplay(
                         backStack = backStack,
                         onBack = { backStack.removeLastOrNull() },
+                        transitionSpec = {
+                            (slideInHorizontally(
+                                initialOffsetX = { it },
+                                animationSpec = tween(400, easing = FastOutSlowInEasing)
+                            ) + fadeIn(tween(400))).togetherWith(
+                                slideOutHorizontally(
+                                    targetOffsetX = { -it / 3 },
+                                    animationSpec = tween(400, easing = FastOutSlowInEasing)
+                                ) + fadeOut(tween(400))
+                            )
+                        },
+                        popTransitionSpec = {
+                            (slideInHorizontally(
+                                initialOffsetX = { -it / 3 },
+                                animationSpec = tween(400, easing = FastOutSlowInEasing)
+                            ) + fadeIn(tween(400))).togetherWith(
+                                slideOutHorizontally(
+                                    targetOffsetX = { it },
+                                    animationSpec = tween(400, easing = FastOutSlowInEasing)
+                                ) + fadeOut(tween(400))
+                            )
+                        },
                         entryProvider = entryProvider {
                             entry<NavRoute.Welcome> {
                                 WelcomeScreen(
