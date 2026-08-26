@@ -90,6 +90,7 @@ object LxColors {
     val FlapGradBottom = Color(0xFF8E181D)
     val BillTop = Color(0xFFC1272D)
     val BillBottom = Color(0xFF7E1418)
+
     val CtaText = Color(0xFF4A1004)
     val BagCoinBottom = Color(0xFFB9852A)
 }

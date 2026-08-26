@@ -1,10 +1,9 @@
 package quang.app.luckymoney.ui.screens.setup
 
 import quang.app.luckymoney.utils.MoneyUtils
+import quang.app.luckymoney.data.models.StuffedEnvelope
 
  enum class EnvelopeCyclePhase { CLOSED, OPENING, READY, CLOSING, FLYING, SLIDING_IN }
-
- data class StuffedEnvelope(val amount: Long)
 
  data class SetupEnvelopeState(
     val phase: EnvelopeCyclePhase = EnvelopeCyclePhase.CLOSED,

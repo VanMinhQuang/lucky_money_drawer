@@ -28,17 +28,13 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.zIndex
 import quang.app.luckymoney.ui.theme.LxColors
 
 /** 2 lớp phong bao trang trí phía sau (.env-back .b1/.b2) — thuần trang trí, không bắt sự kiện chạm. */
 @Composable
-internal fun EnvBackLayer(rotationDeg: Float, color: Color, alpha: Float) {
+fun EnvBackLayer(rotationDeg: Float, color: Color, alpha: Float, modifier: Modifier = Modifier) {
     Box(
-        modifier = Modifier
-            .offset(x = StuffGeo.EnvX, y = StuffGeo.EnvTopY)
-            .size(StuffGeo.EnvWidth, StuffGeo.EnvHeight)
-            .zIndex(1f)
+        modifier = modifier
             .graphicsLayer { rotationZ = rotationDeg; this.alpha = alpha }
             .clip(RoundedCornerShape(16.dp))
             .background(color)
@@ -47,12 +43,9 @@ internal fun EnvBackLayer(rotationDeg: Float, color: Color, alpha: Float) {
 
 /** Miệng phong bao hình oval cong, nằm ngay đường nối nắp/thân. */
 @Composable
-internal fun EnvelopeMouth() {
+fun EnvelopeMouth(modifier: Modifier = Modifier) {
     Box(
-        modifier = Modifier
-            .offset(x = StuffGeo.MouthX, y = StuffGeo.MouthTopY)
-            .size(StuffGeo.MouthWidth, StuffGeo.MouthHeight)
-            .zIndex(2f)
+        modifier = modifier
             .clip(CircleShape)
             .background(
                 Brush.radialGradient(
@@ -76,12 +69,9 @@ internal fun EnvelopeMouth() {
  * "chạm trúng phong bì làm che mất tiền" từ bản HTML.
  */
 @Composable
-internal fun EnvelopeFront() {
+fun EnvelopeFront(modifier: Modifier = Modifier) {
     Box(
-        modifier = Modifier
-            .offset(x = StuffGeo.EnvX, y = StuffGeo.EnvTopY)
-            .size(StuffGeo.EnvWidth, StuffGeo.EnvHeight)
-            .zIndex(4f)
+        modifier = modifier
             .clip(RoundedCornerShape(18.dp))
             .background(Brush.verticalGradient(listOf(LxColors.FrontTop, LxColors.FrontBottom)))
             .border(3.dp, LxColors.Gold, RoundedCornerShape(18.dp))
@@ -103,19 +93,14 @@ internal fun EnvelopeFront() {
 }
 
 /**
- * Nắp phong bao — [zIndexValue] do Screen truyền vào: cao khi đóng (nằm trên cùng để animation
- * đóng/mở hiển thị đúng), thấp khi đã mở xong (gập ra sau, không còn che tiền/thân nữa) —
- * tương đương chính xác kỹ thuật "flap.style.zIndex = 1" trong bản JS gốc.
+ * Nắp phong bao — [rotationDeg] góc xoay X để tạo hiệu ứng đóng/mở 3D.
  */
 @Composable
-internal fun EnvelopeFlap(rotationDeg: Float, zIndexValue: Float) {
+fun EnvelopeFlap(rotationDeg: Float, modifier: Modifier = Modifier) {
     val density = LocalDensity.current
     val progress = (rotationDeg / -165f).coerceIn(0f, 1f)
     Box(
-        modifier = Modifier
-            .offset(x = StuffGeo.EnvX, y = StuffGeo.EnvTopY)
-            .size(StuffGeo.FlapWidth, StuffGeo.FlapHeight)
-            .zIndex(zIndexValue)
+        modifier = modifier
             .graphicsLayer {
                 this.rotationX = rotationDeg
                 transformOrigin = TransformOrigin(0.5f, 0f)

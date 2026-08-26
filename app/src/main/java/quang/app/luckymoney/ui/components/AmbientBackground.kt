@@ -1,4 +1,4 @@
-package quang.app.luckymoney.ui.screens.setup.components
+package quang.app.luckymoney.ui.components
 
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing

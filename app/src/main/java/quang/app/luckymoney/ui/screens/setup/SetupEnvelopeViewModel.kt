@@ -9,13 +9,17 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import quang.app.luckymoney.data.models.StuffedEnvelope
 import quang.app.luckymoney.utils.showToast
+import quang.app.luckymoney.data.repository.AppRepository
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
 
 
 @HiltViewModel
-class SetupEnvelopeViewModel @Inject constructor() : ViewModel(){
+class SetupEnvelopeViewModel @Inject constructor(
+    private val repository: AppRepository
+) : ViewModel(){
     private val _uiState = MutableStateFlow(SetupEnvelopeState())
     val uiState: StateFlow<SetupEnvelopeState> = _uiState.asStateFlow()
 
@@ -100,6 +104,7 @@ class SetupEnvelopeViewModel @Inject constructor() : ViewModel(){
 
     fun onBagFlipAnimDone() {
         _uiState.update { it.copy(settled = true) }
+        repository.setEnvelopes(_uiState.value.envelopes)
     }
 
     fun onHandOutTap() {

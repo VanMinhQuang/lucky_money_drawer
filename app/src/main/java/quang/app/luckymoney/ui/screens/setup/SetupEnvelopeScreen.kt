@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -41,24 +42,24 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
 import androidx.compose.ui.zIndex
-import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import quang.app.luckymoney.data.models.StuffedEnvelope
 import quang.app.luckymoney.ui.screens.setup.components.EnvBackLayer
 import quang.app.luckymoney.ui.screens.setup.components.EnvelopeFlap
 import quang.app.luckymoney.ui.screens.setup.components.EnvelopeFront
 import quang.app.luckymoney.ui.screens.setup.components.EnvelopeListSheet
 import quang.app.luckymoney.ui.screens.setup.components.EnvelopeMouth
-import quang.app.luckymoney.ui.screens.setup.components.FallingPetals
+import quang.app.luckymoney.ui.components.FallingPetals
 import quang.app.luckymoney.ui.screens.setup.components.FinishOverlay
-import quang.app.luckymoney.ui.screens.setup.components.GlowPulse
+import quang.app.luckymoney.ui.components.GlowPulse
 import quang.app.luckymoney.ui.screens.setup.components.MoneyBagButton
 import quang.app.luckymoney.ui.screens.setup.components.MoneyBillInput
 import quang.app.luckymoney.ui.screens.setup.components.StuffGeo
 import quang.app.luckymoney.ui.screens.setup.components.StuffHintText
 import quang.app.luckymoney.ui.screens.setup.components.StuffTopBar
-import quang.app.luckymoney.ui.screens.setup.components.TwinklingGlints
+import quang.app.luckymoney.ui.components.TwinklingGlints
 import quang.app.luckymoney.ui.theme.LxColors
 import quang.app.luckymoney.ui.theme.TetRedDeep
 
@@ -252,9 +253,30 @@ fun SetupEnvelopeScreen(
                             alpha = fly.alpha
                         }
                 ) {
-                    EnvBackLayer(rotationDeg = -7f, color = LxColors.EnvBack1, alpha = 0.5f)
-                    EnvBackLayer(rotationDeg = 4f, color = LxColors.EnvBack2, alpha = 0.55f)
-                    EnvelopeMouth()
+                    EnvBackLayer(
+                        rotationDeg = -7f,
+                        color = LxColors.EnvBack1,
+                        alpha = 0.5f,
+                        modifier = Modifier
+                            .offset(x = StuffGeo.EnvX, y = StuffGeo.EnvTopY)
+                            .size(StuffGeo.EnvWidth, StuffGeo.EnvHeight)
+                            .zIndex(1f)
+                    )
+                    EnvBackLayer(
+                        rotationDeg = 4f,
+                        color = LxColors.EnvBack2,
+                        alpha = 0.55f,
+                        modifier = Modifier
+                            .offset(x = StuffGeo.EnvX, y = StuffGeo.EnvTopY)
+                            .size(StuffGeo.EnvWidth, StuffGeo.EnvHeight)
+                            .zIndex(1f)
+                    )
+                    EnvelopeMouth(
+                        modifier = Modifier
+                            .offset(x = StuffGeo.MouthX, y = StuffGeo.MouthTopY)
+                            .size(StuffGeo.MouthWidth, StuffGeo.MouthHeight)
+                            .zIndex(2f)
+                    )
 
                     MoneyBillInput(
                         offsetDp = billOffset.value,
@@ -269,10 +291,18 @@ fun SetupEnvelopeScreen(
                         }
                     )
 
-                    EnvelopeFront()
+                    EnvelopeFront(
+                        modifier = Modifier
+                            .offset(x = StuffGeo.EnvX, y = StuffGeo.EnvTopY)
+                            .size(StuffGeo.EnvWidth, StuffGeo.EnvHeight)
+                            .zIndex(4f)
+                    )
                     EnvelopeFlap(
                         rotationDeg = flapRotation.value,
-                        zIndexValue = if (flapZTucked) 1f else 5f
+                        modifier = Modifier
+                            .offset(x = StuffGeo.EnvX, y = StuffGeo.EnvTopY)
+                            .size(StuffGeo.FlapWidth, StuffGeo.FlapHeight)
+                            .zIndex(if (flapZTucked) 1f else 5f)
                     )
                 }
             }

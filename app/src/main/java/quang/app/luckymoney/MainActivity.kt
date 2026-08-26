@@ -18,7 +18,9 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
+import dagger.hilt.android.AndroidEntryPoint
 
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -27,12 +29,14 @@ import quang.app.luckymoney.ui.components.GlobalToastHost
 import quang.app.luckymoney.ui.navigation.NavRoute
 import quang.app.luckymoney.ui.screens.SelectionScreen
 import quang.app.luckymoney.ui.screens.SetupAmountScreen
+import quang.app.luckymoney.ui.screens.selection.EnvelopeSelectionScreen
 import quang.app.luckymoney.ui.screens.shuffle.ShuffleScreen
 import quang.app.luckymoney.ui.screens.setup.SetupEnvelopeScreen
 import quang.app.luckymoney.ui.screens.welcome.WelcomeScreen
 import quang.app.luckymoney.ui.theme.LuckyMoneyTheme
 import quang.app.luckymoney.ui.viewmodel.MainViewModel
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,7 +44,7 @@ class MainActivity : ComponentActivity() {
         hideSystemUi()
         setContent {
             LuckyMoneyTheme {
-                val viewModel: MainViewModel = viewModel()
+                val viewModel: MainViewModel = hiltViewModel()
                 val uiState by viewModel.uiState.collectAsState()
 
                 val backStack = rememberNavBackStack(NavRoute.Welcome)
@@ -97,15 +101,8 @@ class MainActivity : ComponentActivity() {
                             }
 
                             entry<NavRoute.Selection> {
-                                SelectionScreen(
-                                    envelopeCount = uiState.envelopeCount,
-                                    shuffledAmounts = uiState.shuffledAmounts,
-                                    openedIndices = uiState.openedIndices,
-                                    fullyRevealedIndices = uiState.fullyRevealedIndices,
-                                    onOpen = { index -> viewModel.openEnvelope(index) },
-                                    onReveal = { index -> viewModel.revealEnvelope(index) },
+                                EnvelopeSelectionScreen(
                                     onReset = {
-                                        viewModel.resetSetup()
                                         backStack.clear()
                                         backStack.add(NavRoute.Welcome)
                                     }

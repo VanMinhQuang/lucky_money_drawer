@@ -2,6 +2,7 @@ package quang.app.luckymoney.ui.screens.shuffle
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,10 +13,12 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import quang.app.luckymoney.ui.components.envelope.CardsGeo
 import quang.app.luckymoney.utils.TET_WISHES
+import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
 
 
-class ShuffleViewModel : ViewModel() {
+@HiltViewModel
+class ShuffleViewModel @Inject constructor() : ViewModel() {
 
     private val _uiState = MutableStateFlow(ShuffleUiState())
     val uiState: StateFlow<ShuffleUiState> = _uiState.asStateFlow()

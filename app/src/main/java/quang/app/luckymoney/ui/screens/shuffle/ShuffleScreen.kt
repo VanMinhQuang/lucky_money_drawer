@@ -1,43 +1,36 @@
 package quang.app.luckymoney.ui.screens.shuffle
 
-import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.delay
-import quang.app.luckymoney.ui.components.RadialGradientBackground
 import quang.app.luckymoney.ui.components.envelope.CardsGeo
 import quang.app.luckymoney.ui.components.envelope.ScatterSpec
 import quang.app.luckymoney.ui.components.envelope.TetCard
 import quang.app.luckymoney.ui.components.envelope.buildCardVisualState
 import quang.app.luckymoney.ui.components.envelope.generateScatterSpecs
-import quang.app.luckymoney.ui.screens.setup.components.FallingPetals
-import quang.app.luckymoney.ui.screens.setup.components.GlowPulse
-import quang.app.luckymoney.ui.screens.setup.components.TwinklingGlints
+import quang.app.luckymoney.ui.components.FallingPetals
+import quang.app.luckymoney.ui.components.GlowPulse
+import quang.app.luckymoney.ui.components.TwinklingGlints
 import quang.app.luckymoney.ui.theme.*
 import quang.app.luckymoney.utils.AudioManager
-import kotlin.random.Random
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun ShuffleScreen(
     onShuffleComplete: () -> Unit,
-    viewModel: ShuffleViewModel = viewModel()
+    viewModel: ShuffleViewModel = hiltViewModel()
 ) {
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()

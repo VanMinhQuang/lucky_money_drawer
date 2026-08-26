@@ -2,74 +2,40 @@ package quang.app.luckymoney.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 import javax.inject.Inject
-import quang.app.luckymoney.ui.screens.setup.StuffedEnvelope
-
-data class AppState(
-    val envelopeCount: Int = 0,
-    val envelopeAmounts: List<Long> = emptyList(),
-    val currentSetupIndex: Int = 0,
-    val shuffledAmounts: List<Long> = emptyList(),
-    val openedIndices: Set<Int> = emptySet(),
-    val fullyRevealedIndices: Set<Int> = emptySet(),
-
-    val envelopes: List<StuffedEnvelope> = emptyList()
-)
+import quang.app.luckymoney.data.models.AppState
+import quang.app.luckymoney.data.models.StuffedEnvelope
+import quang.app.luckymoney.data.repository.AppRepository
 
 @HiltViewModel
-class MainViewModel @Inject constructor() : ViewModel() {
-    private val _uiState = MutableStateFlow(AppState())
-    val uiState: StateFlow<AppState> = _uiState.asStateFlow()
+class MainViewModel @Inject constructor(
+    private val repository: AppRepository
+) : ViewModel() {
 
-
+    val uiState: StateFlow<AppState> = repository.uiState
 
     fun setEnvelopes(envelopes: List<StuffedEnvelope>) {
-        _uiState.update { state ->
-            state.copy(
-                envelopes = envelopes,
-                envelopeCount = envelopes.size
-            )
-        }
+        repository.setEnvelopes(envelopes)
     }
 
     fun setAmountForCurrentEnvelope(amount: Long) {
-        _uiState.update { state ->
-            val newAmounts = state.envelopeAmounts.toMutableList()
-            if (state.currentSetupIndex < newAmounts.size) {
-                newAmounts[state.currentSetupIndex] = amount
-            }
-            state.copy(
-                envelopeAmounts = newAmounts,
-                currentSetupIndex = (state.currentSetupIndex + 1).coerceAtMost(state.envelopeCount)
-            )
-        }
+        repository.setAmountForCurrentEnvelope(amount)
     }
 
     fun shuffleEnvelopes() {
-        _uiState.update { state ->
-            state.copy(
-                shuffledAmounts = state.envelopeAmounts.shuffled(),
-                openedIndices = emptySet(),
-                fullyRevealedIndices = emptySet(),
-                envelopes = state.envelopes.shuffled()
-
-            )
-        }
+        repository.shuffleEnvelopes()
     }
 
     fun openEnvelope(index: Int) {
-        _uiState.update { it.copy(openedIndices = it.openedIndices + index) }
+        repository.openEnvelope(index)
     }
 
     fun revealEnvelope(index: Int) {
-        _uiState.update { it.copy(fullyRevealedIndices = it.fullyRevealedIndices + index) }
+        repository.revealEnvelope(index)
     }
 
     fun resetSetup() {
-        _uiState.update { AppState() }
+        repository.resetSetup()
     }
 }
