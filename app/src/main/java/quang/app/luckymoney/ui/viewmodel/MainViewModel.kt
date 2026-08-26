@@ -1,10 +1,12 @@
 package quang.app.luckymoney.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import javax.inject.Inject
 import quang.app.luckymoney.ui.screens.setup.StuffedEnvelope
 
 data class AppState(
@@ -18,7 +20,8 @@ data class AppState(
     val envelopes: List<StuffedEnvelope> = emptyList()
 )
 
-class MainViewModel : ViewModel() {
+@HiltViewModel
+class MainViewModel @Inject constructor() : ViewModel() {
     private val _uiState = MutableStateFlow(AppState())
     val uiState: StateFlow<AppState> = _uiState.asStateFlow()
 

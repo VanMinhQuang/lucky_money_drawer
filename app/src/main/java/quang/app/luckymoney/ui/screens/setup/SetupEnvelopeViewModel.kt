@@ -2,6 +2,7 @@ package quang.app.luckymoney.ui.screens.setup
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -9,10 +10,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import quang.app.luckymoney.utils.showToast
+import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
 
 
-class SetupEnvelopeViewModel: ViewModel(){
+@HiltViewModel
+class SetupEnvelopeViewModel @Inject constructor() : ViewModel(){
     private val _uiState = MutableStateFlow(SetupEnvelopeState())
     val uiState: StateFlow<SetupEnvelopeState> = _uiState.asStateFlow()
 

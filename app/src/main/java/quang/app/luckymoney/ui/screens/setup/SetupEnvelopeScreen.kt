@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
 import androidx.compose.ui.zIndex
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -71,7 +72,7 @@ import quang.app.luckymoney.ui.theme.TetRedDeep
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SetupEnvelopeScreen(
-    viewModel: SetupEnvelopeViewModel = viewModel(),
+    viewModel: SetupEnvelopeViewModel = hiltViewModel(),
     onBack: () -> Unit = {},
     onStartClick: (List<StuffedEnvelope>) -> Unit = {},
 ) {
