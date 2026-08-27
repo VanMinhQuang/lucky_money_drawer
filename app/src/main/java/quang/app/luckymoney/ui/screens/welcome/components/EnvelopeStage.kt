@@ -43,7 +43,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
-import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -51,7 +50,6 @@ import quang.app.luckymoney.R
 import quang.app.luckymoney.ui.screens.welcome.BurstFrame
 import quang.app.luckymoney.ui.screens.welcome.CoinParticleSpec
 import quang.app.luckymoney.ui.theme.LxColors
-import quang.app.luckymoney.utils.AudioManager
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -63,9 +61,6 @@ import kotlin.random.Random
 // =====================================================================
 @Composable
 internal fun EnvelopeStage(onTap: () -> Unit) {
-    val context = LocalContext.current
-    val audioManager = remember { AudioManager.getInstance(context) }
-
     // envIntro: scale .6->1, rotate -8deg->0, 1s delay .95s, overshoot ease
     val entranceProgress = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
@@ -118,7 +113,6 @@ internal fun EnvelopeStage(onTap: () -> Unit) {
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null
                 ) {
-                    audioManager.playSfx("pop")
                     wiggleTrigger++
                     spawnCoinBurst(particles, scope)
                     onTap()

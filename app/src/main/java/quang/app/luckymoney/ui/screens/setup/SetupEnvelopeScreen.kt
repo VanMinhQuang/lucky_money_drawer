@@ -45,7 +45,6 @@ import androidx.compose.ui.zIndex
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import androidx.compose.ui.platform.LocalContext
 import quang.app.luckymoney.data.models.StuffedEnvelope
 import quang.app.luckymoney.ui.screens.setup.components.EnvBackLayer
 import quang.app.luckymoney.ui.screens.setup.components.EnvelopeFlap
@@ -63,7 +62,6 @@ import quang.app.luckymoney.ui.screens.setup.components.StuffTopBar
 import quang.app.luckymoney.ui.components.TwinklingGlints
 import quang.app.luckymoney.ui.theme.LxColors
 import quang.app.luckymoney.ui.theme.TetRedDeep
-import quang.app.luckymoney.utils.AudioManager
 
 /**
  * Màn "Chuẩn bị lì xì" — ngược với màn rút lộc: phong bao không được thao tác trực tiếp,
@@ -81,8 +79,6 @@ fun SetupEnvelopeScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val density = LocalDensity.current
-    val context = LocalContext.current
-    val audioManager = remember { AudioManager.getInstance(context) }
     val focusRequester = remember { FocusRequester() }
 
     BackHandler {
@@ -218,11 +214,9 @@ fun SetupEnvelopeScreen(
                 shakeTrigger = uiState.finishShakeTrigger,
                 hidden = uiState.finishing,
                 onFinishClick = {
-                    audioManager.playSfx("pop")
                     viewModel.onFinishTap()
                 },
                 onBackClick = {
-                    audioManager.playSfx("pop")
                     viewModel.resetData()
                     onBack()
                 },
@@ -325,7 +319,6 @@ fun SetupEnvelopeScreen(
                 val confirmEnabled = uiState.phase == EnvelopeCyclePhase.READY && uiState.amountValue > 0
                 Button(
                     onClick = {
-                        audioManager.playSfx("pop")
                         viewModel.onConfirm()
                     },
                     enabled = confirmEnabled,
@@ -351,7 +344,6 @@ fun SetupEnvelopeScreen(
             badgeTrigger = uiState.badgePopTrigger,
             hidden = smallBagHidden,
             onTap = {
-                audioManager.playSfx("pop")
                 viewModel.onBagTap()
             },
             onPositioned = { moneyBagRect = it.boundsInRoot() },
@@ -371,11 +363,9 @@ fun SetupEnvelopeScreen(
             totalAmount = uiState.totalAmount,
             onBagPositioned = { bigBagRect = it.boundsInRoot() },
             onHandOutClick = {
-                audioManager.playSfx("pop")
                 onStartClick(viewModel.uiState.value.envelopes)
             },
             onBagClick = {
-                audioManager.playSfx("pop")
                 viewModel.onBagTap()
             },
             modifier = Modifier

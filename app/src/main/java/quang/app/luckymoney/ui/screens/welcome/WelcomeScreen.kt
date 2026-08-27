@@ -55,7 +55,6 @@ fun WelcomeScreen(
             Spacer(Modifier.weight(1f))
             CtaSection(
                 onOpen = {
-                    audioManager.playSfx("pop")
                     onStartClick()
                 },
             )

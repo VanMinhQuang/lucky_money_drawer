@@ -83,9 +83,16 @@ fun EnvelopeSelectionScreen(
     val pagerState = rememberPagerState(initialPage = 0) { envelopeCount.coerceAtLeast(1) }
     val scope = rememberCoroutineScope()
 
+    var lastPage by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(pagerState.currentPage, envelopeCount) {
         if (envelopeCount <= 0) return@LaunchedEffect
+
+        if (pagerState.currentPage != lastPage) {
+            audioManager.playSfx("pop")
+            lastPage = pagerState.currentPage
+        }
+
         viewModel.ensurePage(pagerState.currentPage)
         val nextPage = pagerState.currentPage + 1
         if (nextPage < envelopeCount) viewModel.ensurePage(nextPage)
@@ -145,7 +152,6 @@ fun EnvelopeSelectionScreen(
             ) {
                 TextButton(
                     onClick = {
-                        audioManager.playSfx("pop")
                         viewModel.resetSelection()
                         onReset()
                     },

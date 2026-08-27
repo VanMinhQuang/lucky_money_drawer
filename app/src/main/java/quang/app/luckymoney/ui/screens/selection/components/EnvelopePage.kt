@@ -28,6 +28,7 @@ import quang.app.luckymoney.ui.screens.selection.EnvelopeSelectionViewModel
 import quang.app.luckymoney.ui.theme.BeVietnamPro
 import quang.app.luckymoney.ui.theme.LxColors
 import quang.app.luckymoney.utils.AudioManager
+import kotlin.math.absoluteValue
 import kotlin.time.Duration.Companion.milliseconds
 
 private const val PEEK_DP = -48
@@ -69,6 +70,7 @@ fun EnvelopePage(page: Int,
             }
 
             uiState.opened -> {
+                audioManager.playSfx("pull")
                 flapRotation.animateTo(-165f, tween(850, easing = flapEasing))
                 viewModel.onFlapOpenFinished(page)
                 dragAnim.animateTo(peekYPx, tween(450, easing = settleEasing))
@@ -107,22 +109,24 @@ fun EnvelopePage(page: Int,
                 dragOffsetPx = dragAnim.value,
                 formattedAmount = uiState.formattedAmount,
                 onOpenTap = {
-                    audioManager.playSfx("pop")
                     viewModel.onEnvelopeTapped(page)
                 },
                 onDrag = { deltaPx ->
-                    scope.launch {
+                    val resistance = 0.3f
+                    val next = (dragAnim.value + (deltaPx * resistance)).coerceIn(maxPullPx, hiddenY)
+
+                    // Chỉ play sound nếu di chuyển một khoảng đáng kể (ví dụ 12dp) để tránh spam
+                    if ((next - dragAnim.value).absoluteValue > with(density) { 12.dp.toPx() }) {
                         audioManager.playSfx("pull")
-                        val resistance = 0.3f
-                        val next = (dragAnim.value + (deltaPx * resistance)).coerceIn(maxPullPx, hiddenY)
+                    }
+
+                    scope.launch {
                         dragAnim.snapTo(next)
 
-                        // Tính toán progress rung: 0% tại peekY, 100% tại maxPull
                         val progress = if (peekYPx != maxPullPx) {
                             ((dragAnim.value - peekYPx) / (maxPullPx - peekYPx)).coerceIn(0f, 1f)
                         } else 0f
                         if (progress > 0f) {
-                            // Tăng cường độ rung lên gấp đôi để cảm giác kéo mạnh mẽ hơn
                             audioManager.vibratePull(progress * 2.0f)
                         }
                     }
@@ -135,7 +139,6 @@ fun EnvelopePage(page: Int,
             visible = uiState.revealed,
             formattedAmount = uiState.formattedAmount,
             onReplay = {
-                audioManager.playSfx("pop")
                 onRequestNext?.invoke()
             },
             modifier = Modifier.padding(horizontal = 20.dp)

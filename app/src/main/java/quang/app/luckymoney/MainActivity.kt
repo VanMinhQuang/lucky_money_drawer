@@ -20,8 +20,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.changedToDown
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -44,6 +49,7 @@ import quang.app.luckymoney.ui.screens.setup.SetupEnvelopeScreen
 import quang.app.luckymoney.ui.screens.welcome.WelcomeScreen
 import quang.app.luckymoney.ui.theme.LuckyMoneyTheme
 import quang.app.luckymoney.ui.viewmodel.MainViewModel
+import quang.app.luckymoney.utils.AudioManager
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -53,6 +59,8 @@ class MainActivity : ComponentActivity() {
         hideSystemUi()
         setContent {
             LuckyMoneyTheme {
+                val context = LocalContext.current
+                val audioManager = remember { AudioManager.getInstance(context) }
                 val viewModel: MainViewModel = hiltViewModel()
                 val uiState by viewModel.uiState.collectAsState()
 
@@ -62,6 +70,16 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier
                         .fillMaxSize()
                         .background(MaterialTheme.colorScheme.background)
+                        .pointerInput(Unit) {
+                            awaitPointerEventScope {
+                                while (true) {
+                                    val event = awaitPointerEvent(PointerEventPass.Initial)
+                                    if (event.changes.any { it.changedToDown() }) {
+                                        audioManager.playSfx("pop")
+                                    }
+                                }
+                            }
+                        }
                 ) {
                     NavDisplay(
                         backStack = backStack,
