@@ -6,9 +6,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalContext
 import quang.app.luckymoney.ui.components.FallingBlossoms
 import quang.app.luckymoney.ui.components.RadialGradientBackground
 import quang.app.luckymoney.ui.screens.welcome.components.CtaSection
@@ -24,14 +21,6 @@ import quang.app.luckymoney.utils.showToast
 fun WelcomeScreen(
     onStartClick: () -> Unit
 ) {
-    val context = LocalContext.current
-    val audioManager = remember { AudioManager.getInstance(context) }
-
-    DisposableEffect(Unit) {
-        audioManager.startBgm()
-        onDispose { } // Keep BGM playing across screens
-    }
-
     RadialGradientBackground(
         brush = WelcomeGradient
     ) {
@@ -51,7 +40,7 @@ fun WelcomeScreen(
             Spacer(Modifier.height(10.dp))
             TitleBlock()
             Spacer(Modifier.weight(1f))
-            EnvelopeStage(onTap = { showToast("🧧 Một phong lì xì đầy lộc!") })
+            EnvelopeStage(onTap = {})
             Spacer(Modifier.weight(1f))
             CtaSection(
                 onOpen = {

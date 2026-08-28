@@ -115,8 +115,8 @@ fun EnvelopePage(page: Int,
                     val resistance = 0.3f
                     val next = (dragAnim.value + (deltaPx * resistance)).coerceIn(maxPullPx, hiddenY)
 
-                    // Chỉ play sound nếu di chuyển một khoảng đáng kể (ví dụ 12dp) để tránh spam
-                    if ((next - dragAnim.value).absoluteValue > with(density) { 12.dp.toPx() }) {
+                    // Chỉ play sound nếu di chuyển một khoảng đáng kể (ví dụ 10dp) để tạo cảm giác game-like
+                    if ((next - dragAnim.value).absoluteValue > with(density) { 10.dp.toPx() }) {
                         audioManager.playSfx("pull")
                     }
 

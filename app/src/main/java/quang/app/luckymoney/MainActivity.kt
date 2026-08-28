@@ -53,14 +53,15 @@ import quang.app.luckymoney.utils.AudioManager
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+    private lateinit var audioManager: AudioManager
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        audioManager = AudioManager.getInstance(this)
         enableEdgeToEdge()
         hideSystemUi()
         setContent {
             LuckyMoneyTheme {
-                val context = LocalContext.current
-                val audioManager = remember { AudioManager.getInstance(context) }
                 val viewModel: MainViewModel = hiltViewModel()
                 val uiState by viewModel.uiState.collectAsState()
 
@@ -178,5 +179,15 @@ class MainActivity : ComponentActivity() {
         val windowInsetsController = WindowCompat.getInsetsController(window, window.decorView)
         windowInsetsController.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         windowInsetsController.hide(WindowInsetsCompat.Type.systemBars())
+    }
+
+    override fun onStart() {
+        super.onStart()
+        audioManager.startBgm()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        audioManager.stopBgm()
     }
 }
