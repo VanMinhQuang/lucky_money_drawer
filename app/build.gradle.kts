@@ -18,9 +18,7 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "quang.app.luckymoney"
-    compileSdk {
-        version = release(37)
-    }
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "quang.app.luckymoney"
@@ -45,9 +43,17 @@ android {
 
     buildTypes {
         release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
             signingConfig = signingConfigs.getByName("release")
-            optimization {
-                enable = false
+            
+            // Fix: "App Bundle contains native code and you have not uploaded debug symbols"
+            ndk {
+                debugSymbolLevel = "FULL"
             }
         }
     }
