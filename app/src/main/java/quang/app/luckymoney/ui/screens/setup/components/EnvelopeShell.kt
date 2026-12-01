@@ -96,13 +96,14 @@ fun EnvelopeFront(modifier: Modifier = Modifier) {
  * Nắp phong bao — [rotationDeg] góc xoay X để tạo hiệu ứng đóng/mở 3D.
  */
 @Composable
-fun EnvelopeFlap(rotationDeg: Float, modifier: Modifier = Modifier) {
+fun EnvelopeFlap(rotationDeg: () -> Float, modifier: Modifier = Modifier) {
     val density = LocalDensity.current
-    val progress = (rotationDeg / -165f).coerceIn(0f, 1f)
     Box(
         modifier = modifier
             .graphicsLayer {
-                this.rotationX = rotationDeg
+                val deg = rotationDeg() // đọc ở pha draw -> không recompose mỗi frame
+                val progress = (deg / -165f).coerceIn(0f, 1f)
+                this.rotationX = deg
                 transformOrigin = TransformOrigin(0.5f, 0f)
                 cameraDistance = 12f * density.density
                 translationY = with(density) { (-2).dp.toPx() } * progress

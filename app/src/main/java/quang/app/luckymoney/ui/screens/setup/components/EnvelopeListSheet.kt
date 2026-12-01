@@ -99,9 +99,13 @@ internal fun EnvelopeListSheet(
         )
         Row(
             modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("Tổng cộng: $totalCount phong bao", fontSize = 14.sp, color = LxColors.Cream.copy(alpha = 0.85f))
+            Text(
+                "Tổng cộng: $totalCount phong bao", fontSize = 14.sp, color = LxColors.Cream.copy(alpha = 0.85f),
+                modifier = Modifier.weight(1f).padding(end = 12.dp)
+            )
             Text(
                 "${MoneyUtils.groupThousands(totalAmount.toString())} ₫",
                 fontSize = 16.sp, fontWeight = FontWeight.Bold, color = LxColors.GoldLight

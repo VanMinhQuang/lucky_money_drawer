@@ -26,6 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -121,11 +122,15 @@ fun SetupEnvelopeScreen(
                     billOffset.animateTo(StuffGeo.OpenOffset, tween(500, easing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)))
                 }
                 delay(350)
-                runCatching { focusRequester.requestFocus() }
                 viewModel.onOpenAnimDone()
             }
 
-            EnvelopeCyclePhase.READY -> Unit // chờ người dùng nhập + bấm Xác nhận
+            EnvelopeCyclePhase.READY -> {
+                // Textfield chỉ nhận focus khi đã enabled (= READY). Gọi requestFocus ở OPENING
+                // sẽ bị bỏ qua và người dùng phải tự chạm vào tờ tiền mới nhập được.
+                withFrameNanos { }
+                runCatching { focusRequester.requestFocus() }
+            }
 
             EnvelopeCyclePhase.CLOSING -> {
                 flapZTucked = false
@@ -281,16 +286,13 @@ fun SetupEnvelopeScreen(
                     )
 
                     MoneyBillInput(
-                        offsetDp = billOffset.value,
+                        offsetDp = { billOffset.value },
                         displayText = uiState.formattedAmountText,
                         editable = uiState.phase == EnvelopeCyclePhase.READY,
+                        limitShakeTrigger = uiState.amountLimitTrigger,
                         focusRequester = focusRequester,
                         onValueChange = viewModel::onAmountInput,
-                        onConfirmKey = {
-                            if (uiState.phase == EnvelopeCyclePhase.READY && uiState.amountValue > 0) {
-                                viewModel.onConfirm()
-                            }
-                        }
+                        onConfirmKey = viewModel::onConfirm
                     )
 
                     EnvelopeFront(
@@ -300,7 +302,7 @@ fun SetupEnvelopeScreen(
                             .zIndex(4f)
                     )
                     EnvelopeFlap(
-                        rotationDeg = flapRotation.value,
+                        rotationDeg = { flapRotation.value },
                         modifier = Modifier
                             .offset(x = StuffGeo.EnvX, y = StuffGeo.EnvTopY)
                             .size(StuffGeo.FlapWidth, StuffGeo.FlapHeight)
@@ -316,7 +318,7 @@ fun SetupEnvelopeScreen(
                     .graphicsLayer { alpha = if (uiState.finishing) 0f else 1f },
                 contentAlignment = Alignment.Center
             ) {
-                val confirmEnabled = uiState.phase == EnvelopeCyclePhase.READY && uiState.amountValue > 0
+                val confirmEnabled = uiState.canConfirm
                 Button(
                     onClick = {
                         viewModel.onConfirm()
@@ -357,8 +359,8 @@ fun SetupEnvelopeScreen(
         FinishOverlay(
             visible = uiState.finishing,
             settled = uiState.settled,
-            bagTranslate = Offset(bagFlipDx.value, bagFlipDy.value),
-            bagScale = bagFlipScale.value,
+            bagTranslate = { Offset(bagFlipDx.value, bagFlipDy.value) },
+            bagScale = { bagFlipScale.value },
             totalCount = uiState.totalCount,
             totalAmount = uiState.totalAmount,
             onBagPositioned = { bigBagRect = it.boundsInRoot() },

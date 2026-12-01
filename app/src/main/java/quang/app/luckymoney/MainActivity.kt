@@ -168,7 +168,8 @@ class MainActivity : ComponentActivity() {
                     GlobalToastHost(
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
-                            .padding(bottom = 18.dp)
+                            // Nằm trên hàng nút đáy (nút "Xác nhận" cao ~68dp tính từ đáy) để không che nút.
+                            .padding(bottom = 96.dp)
                     )
                 }
             }

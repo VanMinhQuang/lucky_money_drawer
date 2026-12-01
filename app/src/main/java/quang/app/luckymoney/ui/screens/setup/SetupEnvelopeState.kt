@@ -10,6 +10,8 @@ import quang.app.luckymoney.data.models.StuffedEnvelope
     val hintText: String = "Nhập số tiền cho phong bao lì xì",
 
     val rawDigits: String = "",
+    /** Tăng mỗi lần người dùng cố nhập vượt [MoneyUtils.MAX_ENVELOPE_AMOUNT] — UI rung tờ tiền. */
+    val amountLimitTrigger: Int = 0,
 
     val envelopes: List<StuffedEnvelope> = emptyList(),
 
@@ -27,6 +29,10 @@ import quang.app.luckymoney.data.models.StuffedEnvelope
 
     val amountValue: Long
         get() = rawDigits.toLongOrNull() ?: 0L
+
+    /** Nguồn sự thật duy nhất cho nút "Xác nhận" và phím Done trên bàn phím. */
+    val canConfirm: Boolean
+        get() = phase == EnvelopeCyclePhase.READY && amountValue in 1..MoneyUtils.MAX_ENVELOPE_AMOUNT
 
     val totalCount: Int
         get() = envelopes.size

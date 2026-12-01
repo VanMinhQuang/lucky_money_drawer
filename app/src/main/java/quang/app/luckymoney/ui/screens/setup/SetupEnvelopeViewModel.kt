@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import quang.app.luckymoney.data.models.StuffedEnvelope
+import quang.app.luckymoney.utils.MoneyUtils
 import quang.app.luckymoney.utils.showToast
 import quang.app.luckymoney.data.repository.AppRepository
 import javax.inject.Inject
@@ -31,15 +32,27 @@ class SetupEnvelopeViewModel @Inject constructor(
     }
 
 
+    private var lastLimitToastNanos = 0L
+
     fun onAmountInput(amount: String){
         if(_uiState.value.phase != EnvelopeCyclePhase.READY){
             return
         }
-        val value = amount.filter { it.isDigit() }.trimStart('0')
-        _uiState.update {
-            it.copy(
-               rawDigits = value
-            )
+        val digits = MoneyUtils.normalizeAmountDigits(amount)
+        if (digits == null) {
+            onAmountOverLimit()
+            return
+        }
+        _uiState.update { it.copy(rawDigits = digits) }
+    }
+
+    /** Giữ nguyên số cũ, rung tờ tiền và báo giới hạn (toast có cooldown để giữ phím không bị spam). */
+    private fun onAmountOverLimit() {
+        _uiState.update { it.copy(amountLimitTrigger = it.amountLimitTrigger + 1) }
+        val now = System.nanoTime()
+        if (lastLimitToastNanos == 0L || now - lastLimitToastNanos >= LIMIT_TOAST_COOLDOWN_NANOS) {
+            lastLimitToastNanos = now
+            showToast("Mỗi phong bao tối đa ${MoneyUtils.groupThousands(MoneyUtils.MAX_ENVELOPE_AMOUNT.toString())} ₫")
         }
     }
 
@@ -68,9 +81,8 @@ class SetupEnvelopeViewModel @Inject constructor(
 
     fun onConfirm() {
         val current = _uiState.value
-        if (current.phase != EnvelopeCyclePhase.READY) return
+        if (!current.canConfirm) return
         val amount = current.amountValue
-        if (amount <= 0) return
 
         _uiState.update {
             it.copy(
@@ -112,6 +124,7 @@ class SetupEnvelopeViewModel @Inject constructor(
     }
 
     fun resetData() {
+        lastLimitToastNanos = 0L
         _uiState.value = SetupEnvelopeState()
         viewModelScope.launch {
             delay(500.milliseconds)
@@ -119,3 +132,5 @@ class SetupEnvelopeViewModel @Inject constructor(
         }
     }
 }
+
+private const val LIMIT_TOAST_COOLDOWN_NANOS = 2_500_000_000L // > thời gian hiển thị toast (2.2s)

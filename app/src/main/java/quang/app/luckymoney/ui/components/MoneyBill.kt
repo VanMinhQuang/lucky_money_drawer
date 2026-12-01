@@ -117,21 +117,30 @@ fun MoneyBill(
                     Text("囍", fontSize = 16.sp, fontWeight = FontWeight.Black, color = Color(0xFF7E1418))
                 }
                 Spacer(Modifier.height(14.dp))
-                Text(
-                    text = if (revealed) formattedAmount else "•••••••",
-                    fontFamily = BalooFontFamily,
-                    fontWeight = FontWeight.ExtraBold,
-                    fontSize = 24.sp,
-                    color = LxColors.GoldLight,
-                    style = if (revealed) {
-                        TextStyle(
-                            shadow = Shadow(
-                                LxColors.GoldLight.copy(alpha = 0.9f),
-                                blurRadius = 20f
-                            )
-                        )
-                    } else TextStyle()
-                )
+                val amountText = if (revealed) formattedAmount else "•••••••"
+                val amountStyle = remember(revealed) {
+                    TextStyle(
+                        fontFamily = BalooFontFamily,
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 24.sp,
+                        color = LxColors.GoldLight,
+                        textAlign = TextAlign.Center,
+                        shadow = if (revealed) Shadow(LxColors.GoldLight.copy(alpha = 0.9f), blurRadius = 20f) else null
+                    )
+                }
+                // Số lớn (tới 99.999.999 ₫) hoặc cỡ chữ hệ thống lớn: co chữ, luôn 1 dòng, không bị cắt.
+                BoxWithConstraints(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    val fitted = rememberFittedFontSize(amountText, amountStyle, constraints.maxWidth)
+                    Text(
+                        text = amountText,
+                        style = amountStyle.copy(fontSize = fitted),
+                        maxLines = 1,
+                        softWrap = false
+                    )
+                }
                 Spacer(Modifier.height(6.dp))
                 Text(
                     "LỘC ĐẦU XUÂN",

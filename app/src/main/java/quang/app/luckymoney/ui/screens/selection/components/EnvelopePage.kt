@@ -105,7 +105,7 @@ fun EnvelopePage(page: Int,
                 opened = uiState.opened,
                 flapTucked = uiState.flapTucked,
                 revealed = uiState.revealed,
-                flapRotationDeg = flapRotation.value,
+                flapRotationDeg = { flapRotation.value },
                 dragOffsetPx = dragAnim.value,
                 formattedAmount = uiState.formattedAmount,
                 onOpenTap = {

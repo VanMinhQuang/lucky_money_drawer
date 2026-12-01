@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import quang.app.luckymoney.ui.theme.LxColors
@@ -40,8 +41,8 @@ import quang.app.luckymoney.utils.MoneyUtils
 internal fun FinishOverlay(
     visible: Boolean,
     settled: Boolean,
-    bagTranslate: Offset,
-    bagScale: Float,
+    bagTranslate: () -> Offset, // lambda: chỉ đọc ở pha draw, không recompose mỗi frame
+    bagScale: () -> Float,
     totalCount: Int,
     totalAmount: Long,
     onBagPositioned: (LayoutCoordinates) -> Unit,
@@ -61,10 +62,12 @@ internal fun FinishOverlay(
                     .size(160.dp)
                     .onGloballyPositioned(onBagPositioned)
                     .graphicsLayer {
-                        translationX = bagTranslate.x
-                        translationY = bagTranslate.y
-                        scaleX = bagScale
-                        scaleY = bagScale
+                        val t = bagTranslate()
+                        val s = bagScale()
+                        translationX = t.x
+                        translationY = t.y
+                        scaleX = s
+                        scaleY = s
                     }
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
@@ -92,6 +95,7 @@ internal fun FinishOverlay(
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Medium,
                         color = LxColors.Cream.copy(alpha = 0.9f),
+                        textAlign = TextAlign.Center,
                         modifier = Modifier.padding(bottom = 20.dp, start = 32.dp, end = 32.dp)
                     )
 
