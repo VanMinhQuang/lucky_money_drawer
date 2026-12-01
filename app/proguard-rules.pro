@@ -12,7 +12,7 @@
 
 # Kotlin Serialization
 -keepattributes *Annotation*, EnclosingMethod, InnerClasses, Signature
--keepclassmembers class **@kotlinx.serialization.Serializable class * {
+-keepclassmembers @kotlinx.serialization.Serializable class * {
     *** Companion;
     *** $serializer;
 }
