@@ -16,7 +16,9 @@ object MoneyUtils {
      * để những gì hiển thị trên ô luôn đúng là số sẽ được bỏ vào phong bao.
      */
     fun normalizeAmountDigits(input: String): String? {
-        val digits = input.filter { it in '0'..'9' }.trimStart('0')
+        val raw = input.filter { it in '0'..'9' }
+        // Chỉ toàn số 0 thì giữ lại đúng một "0" để người dùng thấy phím đã ăn (vẫn không xác nhận được).
+        val digits = raw.trimStart('0').ifEmpty { raw.take(1) }
         if (digits.length > MAX_AMOUNT_DIGITS) return null
         if (digits.isNotEmpty() && digits.toLong() > MAX_ENVELOPE_AMOUNT) return null
         return digits

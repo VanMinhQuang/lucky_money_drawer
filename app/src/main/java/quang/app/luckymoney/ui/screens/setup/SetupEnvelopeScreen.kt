@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -38,6 +39,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -81,6 +83,7 @@ fun SetupEnvelopeScreen(
     val uiState by viewModel.uiState.collectAsState()
     val density = LocalDensity.current
     val focusRequester = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
 
     BackHandler {
         viewModel.resetData()
@@ -164,6 +167,7 @@ fun SetupEnvelopeScreen(
 
     LaunchedEffect(uiState.finishing) {
         if (!uiState.finishing) return@LaunchedEffect
+        focusManager.clearFocus() // đóng bàn phím, màn tổng kết không cần nhập
         
         // Bắt đầu phase chuẩn bị túi bay
         delay(420) // Đợi các thành phần khác fade out
@@ -213,7 +217,8 @@ fun SetupEnvelopeScreen(
         FallingPetals()
         TwinklingGlints()
 
-        Column(modifier = Modifier.fillMaxSize()) {
+        // imePadding: edge-to-edge làm adjustResize vô tác dụng, thiếu nó bàn phím che nút "Xác nhận".
+        Column(modifier = Modifier.fillMaxSize().imePadding()) {
             StuffTopBar(
                 count = uiState.totalCount,
                 shakeTrigger = uiState.finishShakeTrigger,
@@ -287,7 +292,7 @@ fun SetupEnvelopeScreen(
 
                     MoneyBillInput(
                         offsetDp = { billOffset.value },
-                        displayText = uiState.formattedAmountText,
+                        digits = uiState.rawDigits,
                         editable = uiState.phase == EnvelopeCyclePhase.READY,
                         limitShakeTrigger = uiState.amountLimitTrigger,
                         focusRequester = focusRequester,
@@ -323,11 +328,10 @@ fun SetupEnvelopeScreen(
                     onClick = {
                         viewModel.onConfirm()
                     },
-                    enabled = confirmEnabled,
+                    // Luôn bấm được để onConfirm báo lý do khi chưa nhập; chỉ làm mờ cho biết chưa hợp lệ.
                     shape = RoundedCornerShape(999.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = LxColors.Gold,
-                        disabledContainerColor = LxColors.Gold.copy(alpha = 0.35f)
+                        containerColor = if (confirmEnabled) LxColors.Gold else LxColors.Gold.copy(alpha = 0.35f)
                     )
                 ) {
                     Text(
@@ -351,6 +355,7 @@ fun SetupEnvelopeScreen(
             onPositioned = { moneyBagRect = it.boundsInRoot() },
             modifier = Modifier
                 .align(Alignment.BottomStart)
+                .imePadding() // cùng hàng với nút "Xác nhận", không để bàn phím che
                 .padding(start = 18.dp, bottom = 22.dp)
                 .zIndex(8f)
         )

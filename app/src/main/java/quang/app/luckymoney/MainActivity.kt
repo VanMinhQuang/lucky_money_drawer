@@ -17,6 +17,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -36,7 +37,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dagger.hilt.android.AndroidEntryPoint
 
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import quang.app.luckymoney.ui.components.GlobalToastHost
@@ -85,6 +88,11 @@ class MainActivity : ComponentActivity() {
                     NavDisplay(
                         backStack = backStack,
                         onBack = { backStack.removeLastOrNull() },
+                        // Mỗi entry có ViewModelStore riêng: vào lại SetupCount là ViewModel mới, không dính phong bao của lượt trước.
+                        entryDecorators = listOf(
+                            rememberSaveableStateHolderNavEntryDecorator(),
+                            rememberViewModelStoreNavEntryDecorator()
+                        ),
                         transitionSpec = {
                             (slideInHorizontally(
                                 initialOffsetX = { it },
@@ -168,6 +176,7 @@ class MainActivity : ComponentActivity() {
                     GlobalToastHost(
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
+                            .imePadding() // không để bàn phím che toast báo lỗi
                             // Nằm trên hàng nút đáy (nút "Xác nhận" cao ~68dp tính từ đáy) để không che nút.
                             .padding(bottom = 96.dp)
                     )

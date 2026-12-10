@@ -81,7 +81,10 @@ class SetupEnvelopeViewModel @Inject constructor(
 
     fun onConfirm() {
         val current = _uiState.value
-        if (!current.canConfirm) return
+        if (!current.canConfirm) {
+            if (current.phase == EnvelopeCyclePhase.READY) showToast("Hãy nhập số tiền lớn hơn 0 ₫ nhé")
+            return
+        }
         val amount = current.amountValue
 
         _uiState.update {
@@ -105,12 +108,15 @@ class SetupEnvelopeViewModel @Inject constructor(
 
 
     fun onFinishTap() {
-        if (_uiState.value.envelopes.isEmpty()) {
+        val current = _uiState.value
+        // Số đang gõ dở mà hợp lệ thì tính luôn là 1 phong bao, khỏi bắt người dùng bấm "Xác nhận" trước.
+        val envelopes = if (current.canConfirm) current.envelopes + StuffedEnvelope(current.amountValue) else current.envelopes
+        if (envelopes.isEmpty()) {
             showToast("Hãy thêm ít nhất 1 phong bao trước nhé")
             _uiState.update { it.copy(finishShakeTrigger = it.finishShakeTrigger + 1) }
             return
         }
-        _uiState.update { it.copy(sheetVisible = false, finishing = true) }
+        _uiState.update { it.copy(envelopes = envelopes, rawDigits = "", sheetVisible = false, finishing = true) }
     }
 
 

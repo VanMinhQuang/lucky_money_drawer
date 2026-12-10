@@ -28,7 +28,7 @@ class MoneyUtilsAmountTest {
 
     @Test fun tc03_leadingZerosStripped() = assertEquals("50", MoneyUtils.normalizeAmountDigits("00050"))
 
-    @Test fun tc04_onlyZeroBecomesEmpty() = assertEquals("", MoneyUtils.normalizeAmountDigits("000"))
+    @Test fun tc04_onlyZeroBecomesSingleZero() = assertEquals("0", MoneyUtils.normalizeAmountDigits("000"))
 
     @Test fun tc05_emptyStaysEmpty() = assertEquals("", MoneyUtils.normalizeAmountDigits(""))
 

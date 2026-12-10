@@ -20,11 +20,18 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.OutputTransformation
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.insert
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,13 +44,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -53,6 +58,7 @@ import quang.app.luckymoney.ui.components.rememberFittedFontSize
 import quang.app.luckymoney.ui.theme.BalooFontFamily
 import quang.app.luckymoney.ui.theme.LuckyMoneyTheme
 import quang.app.luckymoney.ui.theme.LxColors
+import quang.app.luckymoney.utils.MoneyUtils
 
 /**
  * Tờ tiền có thể nhập số — [offsetDp] do Screen điều khiển (0 = ẩn, [StuffGeo.OpenOffset] = đã trồi ra hết).
@@ -64,7 +70,7 @@ import quang.app.luckymoney.ui.theme.LxColors
 @Composable
 internal fun MoneyBillInput(
     offsetDp: () -> Float,
-    displayText: String,
+    digits: String,
     editable: Boolean,
     limitShakeTrigger: Int,
     focusRequester: FocusRequester,
@@ -93,7 +99,7 @@ internal fun MoneyBillInput(
             }
     ) {
         BillInner(
-            displayText = displayText,
+            digits = digits,
             editable = editable,
             focusRequester = focusRequester,
             onValueChange = onValueChange,
@@ -108,7 +114,7 @@ private val CurrencySuffixFontSize = 15.sp
 
 @Composable
 private fun BillInner(
-    displayText: String,
+    digits: String,
     editable: Boolean,
     focusRequester: FocusRequester,
     onValueChange: (String) -> Unit,
@@ -143,7 +149,7 @@ private fun BillInner(
             Spacer(Modifier.height(14.dp))
 
             AmountField(
-                displayText = displayText,
+                digits = digits,
                 editable = editable,
                 focusRequester = focusRequester,
                 onValueChange = onValueChange,
@@ -168,10 +174,14 @@ private fun BillInner(
 /**
  * Ô nhập số + hậu tố "₫". Cỡ chữ tự co lại để LUÔN hiện trọn số (kể cả khi người dùng bật
  * cỡ chữ hệ thống lớn) — tránh trường hợp ô cuộn ngang và chỉ lộ phần đuôi của số.
+ *
+ * Bộ đệm của ô chỉ chứa chữ số thô; dấu chấm ngăn cách do [ThousandsDots] vẽ ra lúc hiển thị.
+ * Phím bị từ chối (vượt mức) được huỷ ngay trong bộ đệm bằng [InputTransformation], nên số
+ * hiển thị, số trong bàn phím/accessibility và [digits] của ViewModel luôn là một.
  */
 @Composable
 private fun AmountField(
-    displayText: String,
+    digits: String,
     editable: Boolean,
     focusRequester: FocusRequester,
     onValueChange: (String) -> Unit,
@@ -195,31 +205,49 @@ private fun AmountField(
         )
     }
 
+    val state = rememberTextFieldState(digits)
+    // ViewModel → ô: ví dụ reset về rỗng sau khi phong bao bay vào túi.
+    LaunchedEffect(digits) {
+        if (state.text.toString() != digits) state.setTextAndPlaceCursorAtEnd(digits)
+    }
+    val latestOnValueChange by rememberUpdatedState(onValueChange)
+    val filter = remember {
+        InputTransformation {
+            val proposed = asCharSequence().toString()
+            latestOnValueChange(proposed) // ViewModel lưu số hợp lệ, hoặc rung + toast nếu vượt mức
+            val normalized = MoneyUtils.normalizeAmountDigits(proposed)
+            when {
+                normalized == null -> revertAllChanges()
+                normalized != proposed -> replace(0, length, normalized)
+            }
+        }
+    }
+
     BoxWithConstraints(modifier = modifier) {
         val density = LocalDensity.current
         val measurer = rememberTextMeasurer(cacheSize = 2)
         val suffixPx = remember(density) { measurer.measure(" ₫", suffixStyle, maxLines = 1).size.width }
         val cursorReservePx = with(density) { 4.dp.roundToPx() }
         val fontSize = rememberFittedFontSize(
-            text = displayText,
+            text = MoneyUtils.groupThousands(digits),
             style = baseStyle,
             maxWidthPx = constraints.maxWidth - suffixPx - cursorReservePx,
             minFontSize = AmountMinFontSize
         )
 
-        val fieldValue = TextFieldValue(text = displayText, selection = TextRange(displayText.length))
         BasicTextField(
-            value = fieldValue,
-            onValueChange = { onValueChange(it.text) },
+            state = state,
             enabled = editable,
-            singleLine = true,
+            inputTransformation = filter,
+            outputTransformation = ThousandsDots,
+            lineLimits = TextFieldLineLimits.SingleLine,
             // Chiều cao dòng cố định theo cỡ gốc để nhãn bên dưới không "nhảy" khi chữ co lại.
             textStyle = baseStyle.copy(fontSize = fontSize, lineHeight = AmountFontSize * 1.2f),
             cursorBrush = SolidColor(LxColors.GoldLight),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
-            keyboardActions = KeyboardActions(onDone = { onConfirmKey() }),
+            onKeyboardAction = { onConfirmKey() },
             modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
-            decorationBox = { innerTextField ->
+            decorator = { innerTextField ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(modifier = Modifier.weight(1f)) {
                         innerTextField()
@@ -228,6 +256,15 @@ private fun AmountField(
                 }
             }
         )
+    }
+}
+
+/** "1234567" → "1.234.567" chỉ ở lớp hiển thị; chèn từ phải sang để vị trí phía trước không đổi. */
+private val ThousandsDots = OutputTransformation {
+    var i = length - 3
+    while (i > 0) {
+        insert(i, ".")
+        i -= 3
     }
 }
 
@@ -256,7 +293,7 @@ private fun MoneyBillInputPreview() {
         Box(modifier = Modifier.size(StuffGeo.CardWidth, StuffGeo.CardHeight)) {
             MoneyBillInput(
                 offsetDp = { StuffGeo.OpenOffset },
-                displayText = "99.999.999",
+                digits = "99999999",
                 editable = true,
                 limitShakeTrigger = 0,
                 focusRequester = remember { FocusRequester() },
