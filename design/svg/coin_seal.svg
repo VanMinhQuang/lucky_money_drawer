@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 58 58">
+  <!-- Đồng xu cổ lỗ vuông: niêm phong phong bao và huy hiệu trên tờ tiền. -->
+  <defs>
+    <radialGradient id="gold" cx="22" cy="20" r="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE9A8"/>
+      <stop offset="0.55" stop-color="#E8B84B"/>
+      <stop offset="1" stop-color="#B9852A"/>
+    </radialGradient>
+  </defs>
+  <path d="M1.75,29a27.25,27.25 0 1,0 54.5,0a27.25,27.25 0 1,0 -54.5,0Z" fill="url(#gold)" stroke="#8E181D" stroke-width="2.5"/>
+  <path d="M8.5,29a20.5,20.5 0 1,0 41,0a20.5,20.5 0 1,0 -41,0Z" fill="none" stroke="#8E181D" stroke-opacity="0.45" stroke-width="1.2"/>
+  <path d="M22,22H36V36H22Z" fill="#A81E24" stroke="#8E181D" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M27.5,11.5h3v6h-3ZM27.5,40.5h3v6h-3ZM11.5,27.5h6v3h-6ZM40.5,27.5h6v3h-6Z" fill="#8E181D" fill-opacity="0.7"/>
+</svg>

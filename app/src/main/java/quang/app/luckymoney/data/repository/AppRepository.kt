@@ -26,19 +26,6 @@ class AppRepository @Inject constructor() {
         }
     }
 
-    fun setAmountForCurrentEnvelope(amount: Long) {
-        _uiState.update { state ->
-            val newAmounts = state.envelopeAmounts.toMutableList()
-            if (state.currentSetupIndex < newAmounts.size) {
-                newAmounts[state.currentSetupIndex] = amount
-            }
-            state.copy(
-                envelopeAmounts = newAmounts,
-                currentSetupIndex = (state.currentSetupIndex + 1).coerceAtMost(state.envelopeCount)
-            )
-        }
-    }
-
     fun shuffleEnvelopes() {
         _uiState.update { state ->
             state.copy(

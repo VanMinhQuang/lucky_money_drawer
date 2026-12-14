@@ -11,9 +11,6 @@ sealed interface NavRoute : NavKey {
     data object SetupCount : NavRoute
 
     @Serializable
-    data object SetupAmount : NavRoute
-
-    @Serializable
     data object Shuffle : NavRoute
 
     @Serializable

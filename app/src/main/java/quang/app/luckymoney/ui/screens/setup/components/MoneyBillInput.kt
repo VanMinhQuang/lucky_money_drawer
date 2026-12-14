@@ -134,17 +134,7 @@ private fun BillInner(
             modifier = Modifier.fillMaxWidth().padding(top = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Box(
-                modifier = Modifier
-                    .size(32.dp)
-                    .clip(CircleShape)
-                    .background(
-                        Brush.radialGradient(listOf(LxColors.GoldLight, LxColors.Gold, LxColors.BagCoinBottom))
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("囍", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color(0xFF7E1418))
-            }
+            CoinSeal(modifier = Modifier.size(32.dp))
 
             Spacer(Modifier.height(14.dp))
 
@@ -158,16 +148,11 @@ private fun BillInner(
             )
 
             Text(
-                "LỘC ĐẦU XUÂN", fontSize = 11.sp, letterSpacing = 1.2.sp,
-                color = LxColors.Cream.copy(alpha = 0.6f),
+                "Lộc đầu xuân", fontSize = 12.sp,
+                color = LxColors.Cream.copy(alpha = 0.8f),
                 modifier = Modifier.padding(top = 6.dp)
             )
         }
-
-        Text(
-            "✦ ✦ ✦", fontSize = 11.sp, color = LxColors.GoldLight.copy(alpha = 0.5f),
-            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 12.dp)
-        )
     }
 }
 

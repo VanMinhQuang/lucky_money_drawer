@@ -52,7 +52,7 @@ class SetupEnvelopeViewModel @Inject constructor(
         val now = System.nanoTime()
         if (lastLimitToastNanos == 0L || now - lastLimitToastNanos >= LIMIT_TOAST_COOLDOWN_NANOS) {
             lastLimitToastNanos = now
-            showToast("Mỗi phong bao tối đa ${MoneyUtils.groupThousands(MoneyUtils.MAX_ENVELOPE_AMOUNT.toString())} ₫")
+            showToast("Mỗi phong bao tối đa ${MoneyUtils.groupThousands(MoneyUtils.MAX_ENVELOPE_AMOUNT.toString())}\u00A0₫")
         }
     }
 
@@ -82,7 +82,7 @@ class SetupEnvelopeViewModel @Inject constructor(
     fun onConfirm() {
         val current = _uiState.value
         if (!current.canConfirm) {
-            if (current.phase == EnvelopeCyclePhase.READY) showToast("Hãy nhập số tiền lớn hơn 0 ₫ nhé")
+            if (current.phase == EnvelopeCyclePhase.READY) showToast("Hãy nhập số tiền lớn hơn 0\u00A0₫ nhé")
             return
         }
         val amount = current.amountValue
@@ -123,10 +123,6 @@ class SetupEnvelopeViewModel @Inject constructor(
     fun onBagFlipAnimDone() {
         _uiState.update { it.copy(settled = true) }
         repository.setEnvelopes(_uiState.value.envelopes)
-    }
-
-    fun onHandOutTap() {
-        showToast("Chúc mừng năm mới! 🎉")
     }
 
     fun resetData() {

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sinh từ design/svg/coin_seal.svg. Sửa SVG rồi import lại (Android Studio: New > Vector Asset > Local file). -->
+<!-- Đồng xu cổ lỗ vuông: niêm phong phong bao và huy hiệu trên tờ tiền. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="58dp"
+    android:height="58dp"
+    android:viewportWidth="58"
+    android:viewportHeight="58">
+    <path
+        android:pathData="M1.75,29a27.25,27.25 0 1,0 54.5,0a27.25,27.25 0 1,0 -54.5,0Z"
+        android:strokeColor="#8E181D"
+        android:strokeWidth="2.5">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="22" android:centerY="20" android:gradientRadius="34">
+                    <item android:offset="0" android:color="#FFE9A8" />
+                    <item android:offset="0.55" android:color="#E8B84B" />
+                    <item android:offset="1" android:color="#B9852A" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M8.5,29a20.5,20.5 0 1,0 41,0a20.5,20.5 0 1,0 -41,0Z"
+        android:strokeColor="#8E181D"
+        android:strokeWidth="1.2"
+        android:strokeAlpha="0.45" />
+    <path
+        android:pathData="M22,22H36V36H22Z"
+        android:fillColor="#A81E24"
+        android:strokeColor="#8E181D"
+        android:strokeWidth="1.6"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M27.5,11.5h3v6h-3ZM27.5,40.5h3v6h-3ZM11.5,27.5h6v3h-6ZM40.5,27.5h6v3h-6Z"
+        android:fillColor="#8E181D"
+        android:fillAlpha="0.7" />
+</vector>

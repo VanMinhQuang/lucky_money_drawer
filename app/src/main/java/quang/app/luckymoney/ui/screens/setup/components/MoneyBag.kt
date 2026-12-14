@@ -5,8 +5,6 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -46,18 +44,6 @@ fun MoneyBagButton(
     onPositioned: (LayoutCoordinates) -> Unit,
     modifier: Modifier = Modifier
 ){
-    val infinite = rememberInfiniteTransition(label = "bagIdle")
-    val idleRotation by infinite.animateFloat(
-        initialValue = -3f, targetValue = 3f,
-        animationSpec = infiniteRepeatable(tween(1600, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "idleRotation"
-    )
-    val idleLift by infinite.animateFloat(
-        initialValue = 0f, targetValue = -3f,
-        animationSpec = infiniteRepeatable(tween(1600, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "idleLift"
-    )
-
     val catchProgress = remember { Animatable(0f) }
     LaunchedEffect(catchTrigger) {
         if (catchTrigger == 0) return@LaunchedEffect
@@ -77,8 +63,7 @@ fun MoneyBagButton(
             .onGloballyPositioned(onPositioned)
             .graphicsLayer {
                 alpha = if (hidden) 0f else 1f
-                rotationZ = idleRotation + catchRotation
-                translationY = idleLift.dp.toPx()
+                rotationZ = catchRotation
                 scaleX = catchScale; scaleY = catchScale
                 transformOrigin = TransformOrigin(0.5f, 0.85f)
             }

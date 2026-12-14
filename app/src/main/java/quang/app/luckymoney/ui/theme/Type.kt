@@ -5,30 +5,30 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.text.googlefonts.GoogleFont
-import androidx.compose.ui.text.googlefonts.Font
+import androidx.compose.ui.text.font.Font
 import quang.app.luckymoney.R
 
-val provider = GoogleFont.Provider(
-    providerAuthority = "com.google.android.gms.fonts",
-    providerPackage = "com.google.android.gms",
-    certificates = R.array.com_google_android_gms_fonts_certs
-)
+// Font đóng gói sẵn trong res/font (đã cắt chỉ còn Latin + tiếng Việt), hiện ngay từ khung hình đầu,
+// không cần mạng hay Google Play Services. Nguồn OFL: design/fonts/.
 
+// Be Vietnam Pro: chữ thân, thiết kế riêng cho dấu tiếng Việt.
 val BeVietnamPro = FontFamily(
-    Font(googleFont = GoogleFont("Be Vietnam Pro"), fontProvider = provider)
+    Font(R.font.be_vietnam_pro_regular, FontWeight.Normal),
+    Font(R.font.be_vietnam_pro_medium, FontWeight.Medium),
+    Font(R.font.be_vietnam_pro_semibold, FontWeight.SemiBold),
+    Font(R.font.be_vietnam_pro_bold, FontWeight.Bold),
 )
 
-val NotoSerifDisplay = FontFamily(
-    Font(googleFont = GoogleFont("Noto Serif Display"), fontProvider = provider)
+// Baloo 2: nét tròn, đậm, vui; hợp trò chơi lì xì gia đình. Dùng cho tiêu đề và số tiền.
+val BalooFontFamily = FontFamily(
+    Font(R.font.baloo2_bold, FontWeight.Bold),
+    Font(R.font.baloo2_extrabold, FontWeight.ExtraBold),
 )
-
-val BalooFontFamily: FontFamily = FontFamily.Default // TODO: "Baloo 2"
 
 // Set of Material typography styles to start with
 val Typography = Typography(
     displayLarge = TextStyle(
-        fontFamily = NotoSerifDisplay,
+        fontFamily = BalooFontFamily,
         fontWeight = FontWeight.Black,
         fontSize = 64.sp,
         letterSpacing = 0.sp
@@ -37,7 +37,7 @@ val Typography = Typography(
         fontFamily = BeVietnamPro,
         fontWeight = FontWeight.ExtraBold,
         fontSize = 28.sp,
-        letterSpacing = 1.5.sp
+        letterSpacing = 0.sp
     ),
     bodyLarge = TextStyle(
         fontFamily = BeVietnamPro,
@@ -50,6 +50,6 @@ val Typography = Typography(
         fontFamily = BeVietnamPro,
         fontWeight = FontWeight.ExtraBold,
         fontSize = 14.sp,
-        letterSpacing = 3.sp
+        letterSpacing = 0.2.sp
     )
 )

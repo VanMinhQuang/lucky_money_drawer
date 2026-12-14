@@ -1,5 +1,8 @@
 package quang.app.luckymoney.ui.screens.setup.components
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Button
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -88,9 +91,9 @@ internal fun FinishOverlay(
                         text = buildString {
                             append("Bạn đã chuẩn bị ")
                             append(totalCount)
-                            append(" phong bao — tổng ")
+                            append(" phong bao, tổng ")
                             append(MoneyUtils.groupThousands(totalAmount.toString()))
-                            append(" ₫")
+                            append("\u00A0₫")
                         },
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Medium,
@@ -99,24 +102,15 @@ internal fun FinishOverlay(
                         modifier = Modifier.padding(bottom = 20.dp, start = 32.dp, end = 32.dp)
                     )
 
-                    Box(
-                        modifier = Modifier
-                            .background(
-                                Brush.verticalGradient(listOf(LxColors.GoldLight, LxColors.Gold)),
-                                RoundedCornerShape(999.dp)
-                            )
-                            .clickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication = null
-                            ) { onHandOutClick() }
-                            .padding(horizontal = 42.dp, vertical = 16.dp)
+                    // Cùng kiểu nút chính với màn chào: vàng đặc, có ripple và vai trò button cho TalkBack.
+                    Button(
+                        onClick = onHandOutClick,
+                        shape = RoundedCornerShape(16.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = LxColors.Gold, contentColor = LxColors.CtaText),
+                        contentPadding = PaddingValues(horizontal = 42.dp),
+                        modifier = Modifier.height(56.dp)
                     ) {
-                        Text(
-                            "Phát tiền tết thôi!",
-                            fontSize = 17.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = LxColors.CtaText
-                        )
+                        Text("Phát tiền tết thôi!", fontSize = 17.sp, fontWeight = FontWeight.ExtraBold)
                     }
                 }
             }

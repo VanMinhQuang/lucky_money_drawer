@@ -20,9 +20,6 @@ import quang.app.luckymoney.ui.components.envelope.ScatterSpec
 import quang.app.luckymoney.ui.components.envelope.TetCard
 import quang.app.luckymoney.ui.components.envelope.buildCardVisualState
 import quang.app.luckymoney.ui.components.envelope.generateScatterSpecs
-import quang.app.luckymoney.ui.components.FallingPetals
-import quang.app.luckymoney.ui.components.GlowPulse
-import quang.app.luckymoney.ui.components.TwinklingGlints
 import quang.app.luckymoney.ui.theme.*
 import quang.app.luckymoney.utils.AudioManager
 import kotlin.time.Duration.Companion.milliseconds
@@ -57,9 +54,6 @@ fun ShuffleScreen(
             .background(Brush.verticalGradient(0f to TetRedDeep, 0.55f to LxColors.BgMid, 1f to LxColors.BgBottom))
 
     ) {
-        GlowPulse()
-        FallingPetals()
-        TwinklingGlints()
 
         Column(
             modifier = Modifier.fillMaxSize(),
@@ -98,12 +92,12 @@ fun ShuffleScreen(
 @Composable
 internal fun ShuffleEyebrowText() {
     Text(
-        text = "✦ Xào Thiệp Đầu Xuân ✦",
+        text = "Xáo phong bao",
         color = LxColors.GoldLight,
         fontFamily = BeVietnamPro,
         fontWeight = FontWeight.SemiBold,
-        fontSize = 12.5.sp,
-        letterSpacing = 2.2.sp
+        fontSize = 14.sp,
+        letterSpacing = 0.5.sp
     )
 }
 

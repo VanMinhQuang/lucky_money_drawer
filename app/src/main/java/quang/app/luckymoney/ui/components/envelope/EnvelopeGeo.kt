@@ -5,8 +5,9 @@ import androidx.compose.ui.unit.dp
 internal object CardsGeo {
     const val CARD_COUNT = 7
 
-    val CardWidth = 82.dp
-    val CardHeight = 124.dp
+    // Tỉ lệ 196:184 của envelope_closed.svg
+    val CardWidth = 98.dp
+    val CardHeight = 92.dp
     val DeckWidth = 280.dp
     val DeckHeight = 200.dp
 

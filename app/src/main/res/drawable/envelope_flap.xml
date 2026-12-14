@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sinh từ design/svg/envelope_flap.svg. Sửa SVG rồi import lại (Android Studio: New > Vector Asset > Local file). -->
+<!-- Nắp phong bao, mặt ngoài. Đồng xu niêm phong là file riêng (coin_seal.svg) để animate độc lập. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="196dp"
+    android:height="150dp"
+    android:viewportWidth="196"
+    android:viewportHeight="150">
+    <path
+        android:pathData="M16,3L180,3Q193,3 193,16Q191,82 98,144Q5,82 3,16Q3,3 16,3Z"
+        android:strokeColor="#E8B84B"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="0" android:endY="144">
+                    <item android:offset="0" android:color="#C1272D" />
+                    <item android:offset="1" android:color="#8E181D" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M20,10L176,10Q186,10 186,20Q184,77 98,133Q12,77 10,20Q10,10 20,10Z"
+        android:strokeColor="#FFE9A8"
+        android:strokeWidth="1.2"
+        android:strokeAlpha="0.3"
+        android:strokeLineJoin="round" />
+</vector>

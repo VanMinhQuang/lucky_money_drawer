@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="150" viewBox="0 0 196 150">
+  <!-- Nắp phong bao, mặt trong (lớp lót). Hiện khi nắp lật quá 90 độ, thay cho mặt ngoài. -->
+  <defs>
+    <linearGradient id="liner" x1="0" y1="0" x2="0" y2="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5C0C10"/>
+      <stop offset="1" stop-color="#8E181D"/>
+    </linearGradient>
+  </defs>
+  <path d="M16,3L180,3Q193,3 193,16Q191,82 98,144Q5,82 3,16Q3,3 16,3Z" fill="url(#liner)" stroke="#E8B84B" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M30,14L166,14Q176,14 175,24Q170,70 98,118Q26,70 21,24Q20,14 30,14Z" fill="#E8B84B" fill-opacity="0.08"/>
+</svg>

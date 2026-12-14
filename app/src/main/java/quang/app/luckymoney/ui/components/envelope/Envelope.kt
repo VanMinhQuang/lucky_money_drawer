@@ -56,7 +56,7 @@ internal fun TetCard(
             }
     ) {
         Image(
-            painter = painterResource(id = R.drawable.ic_card_back),
+            painter = painterResource(id = R.drawable.envelope_closed),
             contentDescription = null,
             modifier = Modifier.fillMaxSize()
         )

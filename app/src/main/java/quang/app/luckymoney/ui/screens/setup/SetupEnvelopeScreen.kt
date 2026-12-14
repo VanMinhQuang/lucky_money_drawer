@@ -54,15 +54,12 @@ import quang.app.luckymoney.ui.screens.setup.components.EnvelopeFlap
 import quang.app.luckymoney.ui.screens.setup.components.EnvelopeFront
 import quang.app.luckymoney.ui.screens.setup.components.EnvelopeListSheet
 import quang.app.luckymoney.ui.screens.setup.components.EnvelopeMouth
-import quang.app.luckymoney.ui.components.FallingPetals
 import quang.app.luckymoney.ui.screens.setup.components.FinishOverlay
-import quang.app.luckymoney.ui.components.GlowPulse
 import quang.app.luckymoney.ui.screens.setup.components.MoneyBagButton
 import quang.app.luckymoney.ui.screens.setup.components.MoneyBillInput
 import quang.app.luckymoney.ui.screens.setup.components.StuffGeo
 import quang.app.luckymoney.ui.screens.setup.components.StuffHintText
 import quang.app.luckymoney.ui.screens.setup.components.StuffTopBar
-import quang.app.luckymoney.ui.components.TwinklingGlints
 import quang.app.luckymoney.ui.theme.LxColors
 import quang.app.luckymoney.ui.theme.TetRedDeep
 
@@ -213,9 +210,6 @@ fun SetupEnvelopeScreen(
             .fillMaxSize()
             .background(Brush.verticalGradient(0f to TetRedDeep, 0.55f to LxColors.BgMid, 1f to LxColors.BgBottom))
     ) {
-        GlowPulse()
-        FallingPetals()
-        TwinklingGlints()
 
         // imePadding: edge-to-edge làm adjustResize vô tác dụng, thiếu nó bàn phím che nút "Xác nhận".
         Column(modifier = Modifier.fillMaxSize().imePadding()) {
@@ -329,7 +323,7 @@ fun SetupEnvelopeScreen(
                         viewModel.onConfirm()
                     },
                     // Luôn bấm được để onConfirm báo lý do khi chưa nhập; chỉ làm mờ cho biết chưa hợp lệ.
-                    shape = RoundedCornerShape(999.dp),
+                    shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = if (confirmEnabled) LxColors.Gold else LxColors.Gold.copy(alpha = 0.35f)
                     )

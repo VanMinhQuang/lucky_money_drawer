@@ -44,8 +44,6 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import quang.app.luckymoney.ui.components.GlobalToastHost
 import quang.app.luckymoney.ui.navigation.NavRoute
-import quang.app.luckymoney.ui.screens.SelectionScreen
-import quang.app.luckymoney.ui.screens.SetupAmountScreen
 import quang.app.luckymoney.ui.screens.selection.EnvelopeSelectionScreen
 import quang.app.luckymoney.ui.screens.shuffle.ShuffleScreen
 import quang.app.luckymoney.ui.screens.setup.SetupEnvelopeScreen
@@ -136,20 +134,6 @@ class MainActivity : ComponentActivity() {
                                 )
                             }
 
-
-                            entry<NavRoute.SetupAmount> {
-                                SetupAmountScreen(
-                                    currentIndex = uiState.currentSetupIndex,
-                                    total = uiState.envelopeCount,
-                                    onAmountConfirm = { amount ->
-                                        viewModel.setAmountForCurrentEnvelope(amount)
-                                    },
-                                    onComplete = {
-                                        backStack.add(NavRoute.Shuffle)
-                                    },
-                                    onBack = { backStack.removeLastOrNull() }
-                                )
-                            }
 
                             entry<NavRoute.Shuffle> {
                                 ShuffleScreen(

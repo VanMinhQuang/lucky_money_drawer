@@ -19,7 +19,10 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -54,10 +57,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import quang.app.luckymoney.ui.components.FallingPetals
-import quang.app.luckymoney.ui.components.GlowPulse
-import quang.app.luckymoney.ui.components.TwinklingGlints
 import quang.app.luckymoney.ui.screens.selection.components.EnvelopePage
-import quang.app.luckymoney.ui.screens.welcome.components.EyebrowText
 import quang.app.luckymoney.ui.theme.LxColors
 import quang.app.luckymoney.ui.theme.TetRedDeep
 import quang.app.luckymoney.ui.viewmodel.MainViewModel
@@ -113,17 +113,13 @@ fun EnvelopeSelectionScreen(
             .fillMaxSize()
             .background(Brush.verticalGradient(0f to TetRedDeep, 0.55f to LxColors.BgMid, 1f to LxColors.BgBottom))
     ) {
-        GlowPulse()
         FallingPetals()
-        TwinklingGlints()
 
         Column(
             modifier = Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Spacer(Modifier.height(36.dp))
-            EyebrowText()
-            Spacer(Modifier.height(8.dp))
 
             if (envelopeCount > 0) {
                 HorizontalPager(
@@ -150,22 +146,19 @@ fun EnvelopeSelectionScreen(
                 enter = fadeIn() + slideInVertically { it / 2 },
                 exit = fadeOut()
             ) {
-                TextButton(
+                Button(
                     onClick = {
                         viewModel.resetSelection()
                         onReset()
                     },
+                    shape = RoundedCornerShape(16.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = LxColors.Gold, contentColor = LxColors.CtaText),
                     modifier = Modifier
-                        .padding(bottom = 32.dp)
-                        .background(LxColors.Gold, RoundedCornerShape(99.dp))
-                        .padding(horizontal = 24.dp)
+                        .padding(start = 24.dp, end = 24.dp, bottom = 32.dp)
+                        .fillMaxWidth()
+                        .height(56.dp)
                 ) {
-                    Text(
-                        "Bắt đầu lại",
-                        color = Color(0xFF7E1418),
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 16.sp
-                    )
+                    Text("Bắt đầu lại", fontWeight = FontWeight.Bold, fontSize = 17.sp)
                 }
             }
         }

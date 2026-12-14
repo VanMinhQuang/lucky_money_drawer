@@ -45,7 +45,7 @@ class EnvelopeSelectionViewModel @Inject constructor(
                         revealed = isRevealed,
                         flapTucked = existing?.flapTucked ?: false,
                         envelope = envelope,
-                        formattedAmount = NumberFormat.getInstance(VN_LOCALE).format(envelope.amount) + " ₫",
+                        formattedAmount = NumberFormat.getInstance(VN_LOCALE).format(envelope.amount) + "\u00A0₫",
                         hintText = when {
                             isRevealed -> HINT_REVEALED
                             isOpened -> HINT_OPENED
@@ -98,7 +98,7 @@ class EnvelopeSelectionViewModel @Inject constructor(
         val envelope = repository.uiState.value.envelopes.getOrNull(page) ?: StuffedEnvelope(0L)
         return EnvelopeSelectionUiState(
             envelope = envelope,
-            formattedAmount = NumberFormat.getInstance(VN_LOCALE).format(envelope.amount) + " ₫",
+            formattedAmount = NumberFormat.getInstance(VN_LOCALE).format(envelope.amount) + "\u00A0₫",
             hintText = HINT_IDLE
         )
     }

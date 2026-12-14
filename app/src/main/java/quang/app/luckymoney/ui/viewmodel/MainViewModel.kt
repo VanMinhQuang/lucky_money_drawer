@@ -19,10 +19,6 @@ class MainViewModel @Inject constructor(
         repository.setEnvelopes(envelopes)
     }
 
-    fun setAmountForCurrentEnvelope(amount: Long) {
-        repository.setAmountForCurrentEnvelope(amount)
-    }
-
     fun shuffleEnvelopes() {
         repository.shuffleEnvelopes()
     }

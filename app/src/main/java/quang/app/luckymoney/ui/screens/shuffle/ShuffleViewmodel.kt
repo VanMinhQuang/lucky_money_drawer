@@ -32,7 +32,7 @@ class ShuffleViewModel @Inject constructor() : ViewModel() {
 
         // ---- giai đoạn 1: tung/xào rải rác ----
         _uiState.update {
-            it.copy(phase = ShufflePhase.SCATTERING, shuffleCycle = it.shuffleCycle + 1, hintText = "Đang xào thiệp...")
+            it.copy(phase = ShufflePhase.SCATTERING, shuffleCycle = it.shuffleCycle + 1, hintText = "Đang xáo phong bao...")
         }
         delay(CardsGeo.ScatterDurationMs.toLong().milliseconds)
 
@@ -41,7 +41,7 @@ class ShuffleViewModel @Inject constructor() : ViewModel() {
         delay(CardsGeo.FanDurationMs.toLong().milliseconds)
 
         // ---- giữ hình quạt một chút cho đẹp mắt trước khi điều hướng ----
-        _uiState.update { it.copy(hintText = "Mời bạn chọn lì xì!") }
+        _uiState.update { it.copy(hintText = "Mời cả nhà chọn lì xì!") }
         delay(CardsGeo.SettleHoldMs.milliseconds)
 
         _uiState.update { it.copy(phase = ShufflePhase.SETTLED) }

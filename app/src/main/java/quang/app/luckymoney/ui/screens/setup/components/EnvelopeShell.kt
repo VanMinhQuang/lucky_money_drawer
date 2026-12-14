@@ -1,34 +1,31 @@
 package quang.app.luckymoney.ui.screens.setup.components
 
-import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import quang.app.luckymoney.ui.theme.LxColors
+import quang.app.luckymoney.R
 
 /** 2 lớp phong bao trang trí phía sau (.env-back .b1/.b2) — thuần trang trí, không bắt sự kiện chạm. */
 @Composable
@@ -62,42 +59,33 @@ fun EnvelopeMouth(modifier: Modifier = Modifier) {
 }
 
 /**
- * Thân phong bao — LƯU Ý QUAN TRỌNG: không có Modifier.clickable nào ở đây (khác bản gốc CSS
- * dùng pointer-events:none) — Compose mặc định các Box không bắt sự kiện trừ khi ta chủ động
- * thêm clickable/pointerInput, nên chỉ cần KHÔNG thêm gì là mọi thao tác chạm sẽ tự động
- * "xuyên qua" xuống MoneyBillInput bên dưới. Đây chính là điểm mấu chốt để sửa lỗi
- * "chạm trúng phong bì làm che mất tiền" từ bản HTML.
+ * Thân phong bao (design/svg/envelope_front.svg). Không có clickable: chạm "xuyên qua" xuống
+ * tờ tiền bên dưới, nên người dùng luôn nhập/kéo được tiền dù thân phong bao vẽ đè lên.
  */
 @Composable
 fun EnvelopeFront(modifier: Modifier = Modifier) {
-    Box(
+    Image(
+        painter = painterResource(R.drawable.envelope_front),
+        contentDescription = null,
+        contentScale = ContentScale.FillBounds,
         modifier = modifier
-            .clip(RoundedCornerShape(18.dp))
-            .background(Brush.verticalGradient(listOf(LxColors.FrontTop, LxColors.FrontBottom)))
-            .border(3.dp, LxColors.Gold, RoundedCornerShape(18.dp))
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(46.dp)
-                .align(Alignment.TopCenter)
-                .background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.25f), Color.Transparent)))
-        )
-        Box(
-            modifier = Modifier
-                .padding(8.dp)
-                .fillMaxSize()
-                .border(1.5.dp, LxColors.GoldLight.copy(alpha = 0.25f), RoundedCornerShape(12.dp))
-        )
-    }
+    )
 }
 
 /**
- * Nắp phong bao — [rotationDeg] góc xoay X để tạo hiệu ứng đóng/mở 3D.
+ * Nắp phong bao, lật 3D quanh mép trên theo [rotationDeg] (0 = đóng, -165 = mở hết).
+ * Quá 90 độ thì đang nhìn thấy mặt trong nắp: đổi sang lớp lót và giấu đồng xu, nếu không
+ * Compose sẽ vẽ mặt ngoài bị lật ngược. [sealScale] cho phép "nhấn" đồng xu trước khi mở.
  */
 @Composable
-fun EnvelopeFlap(rotationDeg: () -> Float, modifier: Modifier = Modifier) {
+fun EnvelopeFlap(
+    rotationDeg: () -> Float,
+    modifier: Modifier = Modifier,
+    sealScale: () -> Float = { 1f },
+) {
     val density = LocalDensity.current
+    val currentRotation by rememberUpdatedState(rotationDeg)
+    val showInner by remember { derivedStateOf { currentRotation() < -90f } }
     Box(
         modifier = modifier
             .graphicsLayer {
@@ -106,57 +94,29 @@ fun EnvelopeFlap(rotationDeg: () -> Float, modifier: Modifier = Modifier) {
                 this.rotationX = deg
                 transformOrigin = TransformOrigin(0.5f, 0f)
                 cameraDistance = 12f * density.density
-                translationY = with(density) { (-2).dp.toPx() } * progress
+                translationY = (-2).dp.toPx() * progress
             }
     ) {
-        FlapShapeCanvas(modifier = Modifier.fillMaxSize())
-        SealBadge(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .offset(y = StuffGeo.FlapHeight * 0.54f - 29.dp)
+        Image(
+            painter = painterResource(if (showInner) R.drawable.envelope_flap_inner else R.drawable.envelope_flap),
+            contentDescription = null,
+            contentScale = ContentScale.FillBounds,
+            modifier = Modifier.fillMaxSize()
         )
-    }
-}
-
-/** Vẽ đúng path SVG: "M16,3 L180,3 Q193,3 193,16 Q191,82 98,144 Q5,82 3,16 Q3,3 16,3 Z". */
-@Composable
-private fun FlapShapeCanvas(modifier: Modifier = Modifier) {
-    Canvas(modifier = modifier) {
-        val sxF = size.width / 196f
-        val syF = size.height / 150f
-        fun sx(v: Float) = v * sxF
-        fun sy(v: Float) = v * syF
-        val path = Path().apply {
-            moveTo(sx(16f), sy(3f))
-            lineTo(sx(180f), sy(3f))
-            quadraticBezierTo(sx(193f), sy(3f), sx(193f), sy(16f))
-            quadraticBezierTo(sx(191f), sy(82f), sx(98f), sy(144f))
-            quadraticBezierTo(sx(5f), sy(82f), sx(3f), sy(16f))
-            quadraticBezierTo(sx(3f), sy(3f), sx(16f), sy(3f))
-            close()
+        if (!showInner) {
+            CoinSeal(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .offset(y = StuffGeo.FlapHeight * 0.54f - 29.dp)
+                    .size(58.dp)
+                    .graphicsLayer { val s = sealScale(); scaleX = s; scaleY = s }
+            )
         }
-        drawPath(
-            path = path,
-            brush = Brush.verticalGradient(
-                listOf(LxColors.FlapGradTop, LxColors.FlapGradBottom), startY = 0f, endY = sy(144f)
-            )
-        )
-        drawPath(path = path, color = LxColors.Gold, style = Stroke(width = sx(3f)))
     }
 }
 
+/** Đồng xu cổ lỗ vuông (design/svg/coin_seal.svg): niêm phong và huy hiệu trên tờ tiền. */
 @Composable
-private fun SealBadge(modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier
-            .size(58.dp)
-            .clip(CircleShape)
-            .background(
-                Brush.radialGradient(listOf(LxColors.GoldLight, LxColors.Gold, LxColors.BagCoinBottom))
-            )
-            .border(2.5.dp, Color(0xFF8E181D), CircleShape),
-        contentAlignment = Alignment.Center
-    ) {
-        Text("囍", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFF7E1418))
-    }
+fun CoinSeal(modifier: Modifier = Modifier) {
+    Image(painter = painterResource(R.drawable.coin_seal), contentDescription = null, modifier = modifier)
 }

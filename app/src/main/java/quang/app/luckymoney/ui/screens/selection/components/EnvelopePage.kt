@@ -2,6 +2,7 @@ package quang.app.luckymoney.ui.screens.selection.components
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,7 +12,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.util.lerp
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,7 +27,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import quang.app.luckymoney.ui.screens.selection.EnvelopeSelectionUiState
 import quang.app.luckymoney.ui.screens.selection.EnvelopeSelectionViewModel
@@ -29,7 +34,6 @@ import quang.app.luckymoney.ui.theme.BeVietnamPro
 import quang.app.luckymoney.ui.theme.LxColors
 import quang.app.luckymoney.utils.AudioManager
 import kotlin.math.absoluteValue
-import kotlin.time.Duration.Companion.milliseconds
 
 private const val PEEK_DP = -48
 private const val MAX_PULL_DP = -150
@@ -37,6 +41,8 @@ private const val COMPLETE_THRESHOLD_DP = -100
 
 private val settleEasing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)
 private val flapEasing = CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
+private val countEasing = CubicBezierEasing(0.1f, 0.6f, 0.2f, 1f)
+private const val DRAG_RESISTANCE = 0.3f
 
 
 
@@ -58,19 +64,35 @@ fun EnvelopePage(page: Int,
     val completeThresholdPx = with(density) { COMPLETE_THRESHOLD_DP.dp.toPx() }
 
     val flapRotation = remember(page) { Animatable(0f) }
+    val sealScale = remember(page) { Animatable(1f) }
     val dragAnim = remember(page) { Animatable(hiddenY) }
+    // 0..1: tờ tiền nhấc ra trước phong bao (spring, có nảy) và số tiền đếm lên.
+    val reveal = remember(page) { Animatable(0f) }
+    val count = remember(page) { Animatable(0f) }
+    // true khi người dùng vừa thả tay mở: chạy hiệu ứng. false khi vuốt quay lại trang cũ: nhảy thẳng tới cuối.
+    var freshReveal by remember(page) { mutableStateOf(false) }
+    var lastTickPx by remember(page) { mutableFloatStateOf(0f) }
 
     LaunchedEffect(uiState.opened, uiState.revealed) {
         when {
             uiState.revealed -> {
-                // trang đã hoàn tất từ trước (vuốt quay lại) -> nhảy thẳng
-                // tới trạng thái cuối, không replay animation
                 flapRotation.snapTo(-165f)
                 dragAnim.snapTo(maxPullPx)
+                if (freshReveal) {
+                    freshReveal = false
+                    launch { count.animateTo(1f, tween(900, easing = countEasing)) }
+                    reveal.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = 220f))
+                } else {
+                    count.snapTo(1f)
+                    reveal.snapTo(1f)
+                }
             }
 
             uiState.opened -> {
                 audioManager.playSfx("pull")
+                // Nhấn đồng xu niêm phong (phồng lên rồi thả) trước khi nắp lật: cho người chạm thấy "đã bẻ niêm".
+                sealScale.animateTo(1.18f, tween(140, easing = settleEasing))
+                launch { sealScale.animateTo(1f, tween(220, easing = settleEasing)) }
                 flapRotation.animateTo(-165f, tween(850, easing = flapEasing))
                 viewModel.onFlapOpenFinished(page)
                 dragAnim.animateTo(peekYPx, tween(450, easing = settleEasing))
@@ -82,12 +104,26 @@ fun EnvelopePage(page: Int,
         scope.launch {
             if (dragAnim.value <= completeThresholdPx) {
                 audioManager.playSfx("success")
-                dragAnim.animateTo(maxPullPx, tween(450, easing = settleEasing))
-                delay(460.milliseconds)
+                audioManager.vibrateReveal()
+                freshReveal = true
+                dragAnim.animateTo(maxPullPx, tween(200, easing = settleEasing))
                 viewModel.onMoneyRevealed(page)
             } else {
                 dragAnim.animateTo(peekYPx, tween(450, easing = settleEasing))
             }
+        }
+    }
+
+    fun handleDrag(deltaPx: Float) {
+        val next = (dragAnim.value + deltaPx * DRAG_RESISTANCE).coerceIn(maxPullPx, hiddenY)
+        scope.launch { dragAnim.snapTo(next) }
+        // progress tính tới mốc thả-là-mở, không phải tới đỉnh: rung mạnh nhất đúng lúc nên thả tay.
+        val progress = ((next - peekYPx) / (completeThresholdPx - peekYPx)).coerceIn(0f, 1f)
+        // Nhịp rung dày dần: cách 14dp lúc mới kéo, còn 3dp khi chạm mốc.
+        val stepPx = with(density) { lerp(14f, 3f, progress).dp.toPx() }
+        if (progress > 0f && (next - lastTickPx).absoluteValue >= stepPx) {
+            lastTickPx = next
+            audioManager.vibratePull(progress)
         }
     }
 
@@ -106,41 +142,23 @@ fun EnvelopePage(page: Int,
                 flapTucked = uiState.flapTucked,
                 revealed = uiState.revealed,
                 flapRotationDeg = { flapRotation.value },
-                dragOffsetPx = dragAnim.value,
+                dragOffsetPx = { dragAnim.value },
+                sealScale = { sealScale.value },
+                reveal = { reveal.value },
+                count = { count.value },
+                amount = uiState.envelope.amount,
                 formattedAmount = uiState.formattedAmount,
                 onOpenTap = {
                     viewModel.onEnvelopeTapped(page)
                 },
-                onDrag = { deltaPx ->
-                    val resistance = 0.3f
-                    val next = (dragAnim.value + (deltaPx * resistance)).coerceIn(maxPullPx, hiddenY)
-
-                    // Chỉ play sound nếu di chuyển một khoảng đáng kể (ví dụ 10dp) để tạo cảm giác game-like
-                    if ((next - dragAnim.value).absoluteValue > with(density) { 10.dp.toPx() }) {
-                        audioManager.playSfx("pull")
-                    }
-
-                    scope.launch {
-                        dragAnim.snapTo(next)
-
-                        val progress = if (peekYPx != maxPullPx) {
-                            ((dragAnim.value - peekYPx) / (maxPullPx - peekYPx)).coerceIn(0f, 1f)
-                        } else 0f
-                        if (progress > 0f) {
-                            audioManager.vibratePull(progress * 2.0f)
-                        }
-                    }
-                },
+                onDrag = ::handleDrag,
                 onDragReleased = ::handleDragReleased
             )
         }
 
         ResultCaption(
             visible = uiState.revealed,
-            formattedAmount = uiState.formattedAmount,
-            onReplay = {
-                onRequestNext?.invoke()
-            },
+            onReplay = onRequestNext, // null ở phong bao cuối: hiện "đã mở hết", không có nút chết
             modifier = Modifier.padding(horizontal = 20.dp)
         )
     }

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sinh từ design/svg/envelope_flap_inner.svg. Sửa SVG rồi import lại (Android Studio: New > Vector Asset > Local file). -->
+<!-- Nắp phong bao, mặt trong (lớp lót). Hiện khi nắp lật quá 90 độ, thay cho mặt ngoài. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="196dp"
+    android:height="150dp"
+    android:viewportWidth="196"
+    android:viewportHeight="150">
+    <path
+        android:pathData="M16,3L180,3Q193,3 193,16Q191,82 98,144Q5,82 3,16Q3,3 16,3Z"
+        android:strokeColor="#E8B84B"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="0" android:endY="144">
+                    <item android:offset="0" android:color="#5C0C10" />
+                    <item android:offset="1" android:color="#8E181D" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M30,14L166,14Q176,14 175,24Q170,70 98,118Q26,70 21,24Q20,14 30,14Z"
+        android:fillColor="#E8B84B"
+        android:fillAlpha="0.08" />
+</vector>

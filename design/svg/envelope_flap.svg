@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="150" viewBox="0 0 196 150">
+  <!-- Nắp phong bao, mặt ngoài. Đồng xu niêm phong là file riêng (coin_seal.svg) để animate độc lập. -->
+  <defs>
+    <linearGradient id="flap" x1="0" y1="0" x2="0" y2="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C1272D"/>
+      <stop offset="1" stop-color="#8E181D"/>
+    </linearGradient>
+  </defs>
+  <path d="M16,3L180,3Q193,3 193,16Q191,82 98,144Q5,82 3,16Q3,3 16,3Z" fill="url(#flap)" stroke="#E8B84B" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M20,10L176,10Q186,10 186,20Q184,77 98,133Q12,77 10,20Q10,10 20,10Z" fill="none" stroke="#FFE9A8" stroke-opacity="0.3" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="184" viewBox="0 0 196 184">
+  <!-- Thân phong bao lì xì (mặt trước). Phần trên 150px bị nắp che khi đóng, nên hoạ tiết dồn xuống hai góc dưới. -->
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E4432B"/>
+      <stop offset="1" stop-color="#A81E24"/>
+    </linearGradient>
+    <linearGradient id="mouth" x1="0" y1="3" x2="0" y2="49" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M19.5,1.5H176.5A18,18 0 0,1 194.5,19.5V164.5A18,18 0 0,1 176.5,182.5H19.5A18,18 0 0,1 1.5,164.5V19.5A18,18 0 0,1 19.5,1.5Z" fill="url(#body)" stroke="#E8B84B" stroke-width="3"/>
+  <path d="M21,3H175A18,18 0 0,1 193,21V49H3V21A18,18 0 0,1 21,3Z" fill="url(#mouth)"/>
+  <path d="M21,9H175A12,12 0 0,1 187,21V163A12,12 0 0,1 175,175H21A12,12 0 0,1 9,163V21A12,12 0 0,1 21,9Z" fill="none" stroke="#FFE9A8" stroke-opacity="0.28" stroke-width="1.5"/>
+  <!-- cành mai góc dưới trái -->
+  <path d="M14,176C34,167 52,161 80,163" fill="none" stroke="#E8B84B" stroke-opacity="0.75" stroke-width="2" stroke-linecap="round"/>
+  <path d="M42,166C46,157 53,152 62,150" fill="none" stroke="#E8B84B" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M58.12,145.17a3.89,3.89 0 1,0 7.77,0a3.89,3.89 0 1,0 -7.77,0ZM62.71,148.51a3.89,3.89 0 1,0 7.77,0a3.89,3.89 0 1,0 -7.77,0ZM60.95,153.91a3.89,3.89 0 1,0 7.77,0a3.89,3.89 0 1,0 -7.77,0ZM55.28,153.91a3.89,3.89 0 1,0 7.77,0a3.89,3.89 0 1,0 -7.77,0ZM53.52,148.51a3.89,3.89 0 1,0 7.77,0a3.89,3.89 0 1,0 -7.77,0Z" fill="#FFCF3F" fill-opacity="0.92"/>
+  <path d="M60.11,150.00a1.89,1.89 0 1,0 3.78,0a1.89,1.89 0 1,0 -3.78,0Z" fill="#B9852A"/>
+  <path d="M78.04,158.32a2.96,2.96 0 1,0 5.92,0a2.96,2.96 0 1,0 -5.92,0ZM81.54,160.86a2.96,2.96 0 1,0 5.92,0a2.96,2.96 0 1,0 -5.92,0ZM80.20,164.98a2.96,2.96 0 1,0 5.92,0a2.96,2.96 0 1,0 -5.92,0ZM75.88,164.98a2.96,2.96 0 1,0 5.92,0a2.96,2.96 0 1,0 -5.92,0ZM74.54,160.86a2.96,2.96 0 1,0 5.92,0a2.96,2.96 0 1,0 -5.92,0Z" fill="#FFCF3F" fill-opacity="0.92"/>
+  <path d="M79.56,162.00a1.44,1.44 0 1,0 2.88,0a1.44,1.44 0 1,0 -2.88,0Z" fill="#B9852A"/>
+  <path d="M29.6,168a2.4,2.4 0 1,0 4.8,0a2.4,2.4 0 1,0 -4.8,0Z" fill="#FFCF3F" fill-opacity="0.8"/>
+
+  <!-- cành mai góc dưới phải -->
+  <path d="M184,170C172,166 162,166 150,170" fill="none" stroke="#E8B84B" stroke-opacity="0.75" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M164.85,159.09a3.15,3.15 0 1,0 6.29,0a3.15,3.15 0 1,0 -6.29,0ZM168.57,161.79a3.15,3.15 0 1,0 6.29,0a3.15,3.15 0 1,0 -6.29,0ZM167.15,166.16a3.15,3.15 0 1,0 6.29,0a3.15,3.15 0 1,0 -6.29,0ZM162.56,166.16a3.15,3.15 0 1,0 6.29,0a3.15,3.15 0 1,0 -6.29,0ZM161.14,161.79a3.15,3.15 0 1,0 6.29,0a3.15,3.15 0 1,0 -6.29,0Z" fill="#FFCF3F" fill-opacity="0.92"/>
+  <path d="M166.47,163.00a1.53,1.53 0 1,0 3.06,0a1.53,1.53 0 1,0 -3.06,0Z" fill="#B9852A"/>
+  <path d="M150,169a2,2 0 1,0 4,0a2,2 0 1,0 -4,0Z" fill="#FFCF3F" fill-opacity="0.8"/>
+
+</svg>

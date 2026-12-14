@@ -107,7 +107,7 @@ internal fun EnvelopeListSheet(
                 modifier = Modifier.weight(1f).padding(end = 12.dp)
             )
             Text(
-                "${MoneyUtils.groupThousands(totalAmount.toString())} ₫",
+                "${MoneyUtils.groupThousands(totalAmount.toString())}\u00A0₫",
                 fontSize = 16.sp, fontWeight = FontWeight.Bold, color = LxColors.GoldLight
             )
         }
@@ -115,7 +115,7 @@ internal fun EnvelopeListSheet(
         Button(
             onClick = onDismiss,
             modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
-            shape = RoundedCornerShape(999.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.buttonColors(containerColor = LxColors.Cream.copy(alpha = 0.1f))
         ) {
             Text("Đóng", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = LxColors.Cream)
@@ -136,20 +136,10 @@ private fun SheetRow(amount: Long, count: Int) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier
-                    .size(32.dp)
-                    .clip(CircleShape)
-                    .background(
-                        Brush.radialGradient(listOf(LxColors.GoldLight, LxColors.Gold, LxColors.BagCoinBottom))
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("囍", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color(0xFF7E1418))
-            }
+            CoinSeal(Modifier.size(32.dp))
             Spacer(Modifier.width(10.dp))
             Text(
-                "${MoneyUtils.groupThousands(amount.toString())} ₫",
+                "${MoneyUtils.groupThousands(amount.toString())}\u00A0₫",
                 fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = LxColors.Cream
             )
         }

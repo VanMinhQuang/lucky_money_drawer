@@ -83,18 +83,29 @@ class AudioManager private constructor(context: Context) {
     }
 
     /**
-     * Vibrate based on pull progress.
-     * @param progress 0.0 to 1.0
+     * Một nhịp rung khi kéo tiền. [progress] 0..1 (1 = tới mốc thả là mở):
+     * càng kéo nhịp càng dài và mạnh. Nhịp dày dần do bên gọi quyết định.
      */
     fun vibratePull(progress: Float) {
         if (!vibrator.hasVibrator()) return
-        
-        val intensity = (progress * 255).toInt().coerceIn(1, 255)
+        val p = progress.coerceIn(0f, 1f)
+        val ms = (6 + 24 * p).toLong()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            vibrator.vibrate(VibrationEffect.createOneShot(10, intensity))
+            vibrator.vibrate(VibrationEffect.createOneShot(ms, (30 + 225 * p).toInt()))
         } else {
             @Suppress("DEPRECATION")
-            vibrator.vibrate(10)
+            vibrator.vibrate(ms)
+        }
+    }
+
+    /** Rung đôi mạnh khi tiền bật ra khỏi phong bao. */
+    fun vibrateReveal() {
+        if (!vibrator.hasVibrator()) return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            vibrator.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 45, 70, 90), intArrayOf(0, 255, 0, 200), -1))
+        } else {
+            @Suppress("DEPRECATION")
+            vibrator.vibrate(longArrayOf(0, 45, 70, 90), -1)
         }
     }
 
