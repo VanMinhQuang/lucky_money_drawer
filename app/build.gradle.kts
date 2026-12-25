@@ -24,7 +24,7 @@ android {
         applicationId = "quang.app.luckymoney"
         minSdk = 24
         targetSdk = 37
-        versionCode = 3
+        versionCode = 4
         versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -112,6 +112,7 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.lottie.compose)
     implementation(libs.play.services.location)
+    implementation(libs.play.app.update.ktx)
     implementation(libs.retrofit)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)

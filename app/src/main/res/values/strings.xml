@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">Rút Lì Xì</string>
+    <string name="update_ready_title">Đã có bản cập nhật mới</string>
+    <string name="update_ready_message">Bản cập nhật đã tải xong. Khởi động lại ứng dụng để cài đặt?</string>
+    <string name="update_restart">Khởi động lại</string>
+    <string name="update_later">Để sau</string>
+    <string name="update_failed">Cập nhật thất bại, vui lòng thử lại sau</string>
 </resources>

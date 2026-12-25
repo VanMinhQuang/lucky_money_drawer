@@ -43,6 +43,8 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import quang.app.luckymoney.ui.components.GlobalToastHost
+import quang.app.luckymoney.ui.components.UpdateReadyDialog
+import quang.app.luckymoney.utils.InAppUpdateManager
 import quang.app.luckymoney.data.models.StuffedEnvelope
 import quang.app.luckymoney.ui.navigation.GameKind
 import quang.app.luckymoney.ui.navigation.NavRoute
@@ -62,10 +64,14 @@ import quang.app.luckymoney.utils.AudioManager
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     private lateinit var audioManager: AudioManager
+    private lateinit var inAppUpdateManager: InAppUpdateManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         audioManager = AudioManager.getInstance(this)
+        inAppUpdateManager = InAppUpdateManager(this)
+        // Chỉ kiểm tra lần mở đầu, không kiểm tra lại khi xoay màn hình / recreate.
+        if (savedInstanceState == null) inAppUpdateManager.checkForUpdate()
         enableEdgeToEdge()
         hideSystemUi()
         setContent {
@@ -222,6 +228,13 @@ class MainActivity : ComponentActivity() {
                             // Nằm trên hàng nút đáy (nút "Xác nhận" cao ~68dp tính từ đáy) để không che nút.
                             .padding(bottom = 96.dp)
                     )
+
+                    if (inAppUpdateManager.updateDownloaded) {
+                        UpdateReadyDialog(
+                            onRestart = inAppUpdateManager::completeUpdate,
+                            onDismiss = inAppUpdateManager::dismissDownloadedPrompt
+                        )
+                    }
                 }
             }
         }
