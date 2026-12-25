@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sinh từ design/svg/tube_back.svg. Sửa SVG rồi chạy lại svg2vd. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="180dp" android:height="220dp"
+    android:viewportWidth="180" android:viewportHeight="220">
+    <path android:pathData="M10,22A80,18 0 1,1 170,22A80,18 0 1,1 10,22Z" android:fillColor="#2A0507"/>
+    <path android:pathData="M10,22A80,18 0 0,1 170,22" android:strokeColor="#E8B84B" android:strokeWidth="3"/>
+</vector>

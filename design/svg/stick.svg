@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="300" viewBox="0 0 20 300">
+  <!-- Thẻ quẻ tre: đầu sơn đỏ, đai vàng, đồng xu nhỏ. -->
+  <defs>
+    <linearGradient id="wood" gradientUnits="userSpaceOnUse" x1="2" y1="0" x2="18" y2="0">
+      <stop offset="0" stop-color="#B5733A"/><stop offset="0.45" stop-color="#F2C98A"/><stop offset="1" stop-color="#A9672F"/>
+    </linearGradient>
+    <linearGradient id="tip" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="58">
+      <stop offset="0" stop-color="#E4432B"/><stop offset="1" stop-color="#A81E24"/>
+    </linearGradient>
+  </defs>
+  <path d="M2,8Q2,0 10,0Q18,0 18,8V294Q18,300 12,300H8Q2,300 2,294Z" fill="url(#wood)"/>
+  <path d="M2,8Q2,0 10,0Q18,0 18,8V58H2Z" fill="url(#tip)"/>
+  <path d="M2,58H18V64H2Z" fill="#E8B84B"/>
+  <path d="M4,30A6,6 0 1,0 16,30A6,6 0 1,0 4,30Z" fill="#FFE9A8"/>
+  <path d="M8,28H12V32H8Z" fill="#A81E24"/>
+  <path d="M2,140H18V142.5H2Z" fill="#7A4A1E" fill-opacity="0.55"/>
+  <path d="M2,220H18V222.5H2Z" fill="#7A4A1E" fill-opacity="0.55"/>
+  <path d="M5,66H7.5V292H5Z" fill="#FFFFFF" fill-opacity="0.28"/>
+</svg>

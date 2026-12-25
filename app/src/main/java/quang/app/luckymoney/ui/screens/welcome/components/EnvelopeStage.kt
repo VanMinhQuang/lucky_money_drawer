@@ -28,7 +28,7 @@ import quang.app.luckymoney.ui.theme.LxColors
 
 /**
  * Phong bao ở màn chào (design/svg/envelope_closed.svg). Vào màn: phóng từ 0.6 và xoay về thẳng.
- * Chạm: lún nhẹ rồi sang màn chuẩn bị, đúng như dòng hướng dẫn "chạm phong bao".
+ * Chạm: lún nhẹ rồi sang màn chọn cách lì xì.
  */
 @Composable
 internal fun EnvelopeStage(onTap: () -> Unit, modifier: Modifier = Modifier) {
@@ -55,7 +55,7 @@ internal fun EnvelopeStage(onTap: () -> Unit, modifier: Modifier = Modifier) {
                 interactionSource = interaction,
                 indication = null, // phản hồi chạm là độ lún pressScale, không dùng ripple hình vuông
                 role = Role.Button,
-                onClickLabel = "Chuẩn bị phong bao",
+                onClickLabel = "Bắt đầu lì xì",
                 onClick = onTap
             ),
         contentAlignment = Alignment.Center

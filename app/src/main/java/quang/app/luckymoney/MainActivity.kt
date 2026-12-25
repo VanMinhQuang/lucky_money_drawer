@@ -43,7 +43,14 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import quang.app.luckymoney.ui.components.GlobalToastHost
+import quang.app.luckymoney.data.models.StuffedEnvelope
+import quang.app.luckymoney.ui.navigation.GameKind
 import quang.app.luckymoney.ui.navigation.NavRoute
+import quang.app.luckymoney.ui.screens.game.GameMixScreen
+import quang.app.luckymoney.ui.screens.game.GameSetupScreen
+import quang.app.luckymoney.ui.screens.game.ScratchPlayScreen
+import quang.app.luckymoney.ui.screens.game.StickShakeScreen
+import quang.app.luckymoney.ui.screens.mode.ModeSelectScreen
 import quang.app.luckymoney.ui.screens.selection.EnvelopeSelectionScreen
 import quang.app.luckymoney.ui.screens.shuffle.ShuffleScreen
 import quang.app.luckymoney.ui.screens.setup.SetupEnvelopeScreen
@@ -67,6 +74,10 @@ class MainActivity : ComponentActivity() {
                 val uiState by viewModel.uiState.collectAsState()
 
                 val backStack = rememberNavBackStack(NavRoute.Welcome)
+                val goHome: () -> Unit = {
+                    backStack.clear()
+                    backStack.add(NavRoute.Welcome)
+                }
 
                 Box(
                     modifier = Modifier
@@ -115,11 +126,58 @@ class MainActivity : ComponentActivity() {
                         },
                         entryProvider = entryProvider {
                             entry<NavRoute.Welcome> {
-                                WelcomeScreen(
-                                    onStartClick = {
+                                WelcomeScreen(onStartClick = { backStack.add(NavRoute.ModeSelect) })
+                            }
+
+                            entry<NavRoute.ModeSelect> {
+                                ModeSelectScreen(
+                                    onBack = { backStack.removeLastOrNull() },
+                                    onEnvelope = {
                                         viewModel.resetSetup()
                                         backStack.add(NavRoute.SetupCount)
+                                    },
+                                    onGame = { kind ->
+                                        viewModel.resetSetup()
+                                        backStack.add(NavRoute.GameSetup(kind))
                                     }
+                                )
+                            }
+
+                            entry<NavRoute.GameSetup> { route ->
+                                GameSetupScreen(
+                                    kind = route.kind,
+                                    onBack = { backStack.removeLastOrNull() },
+                                    onDone = { amounts ->
+                                        viewModel.setEnvelopes(amounts.map(::StuffedEnvelope))
+                                        backStack.add(NavRoute.GameMix(route.kind))
+                                    }
+                                )
+                            }
+
+                            entry<NavRoute.GameMix> { route ->
+                                GameMixScreen(
+                                    kind = route.kind,
+                                    count = viewModel.uiState.value.envelopeCount,
+                                    onDone = {
+                                        viewModel.shuffleEnvelopes()
+                                        // Thay màn trộn bằng màn chơi — back không quay lại trộn.
+                                        backStack.removeLastOrNull()
+                                        backStack.add(if (route.kind == GameKind.STICK) NavRoute.StickShake else NavRoute.ScratchPlay)
+                                    }
+                                )
+                            }
+
+                            entry<NavRoute.StickShake> {
+                                StickShakeScreen(
+                                    amounts = remember { viewModel.uiState.value.envelopes.map { it.amount } },
+                                    onHome = goHome
+                                )
+                            }
+
+                            entry<NavRoute.ScratchPlay> {
+                                ScratchPlayScreen(
+                                    amounts = remember { viewModel.uiState.value.envelopes.map { it.amount } },
+                                    onHome = goHome
                                 )
                             }
 

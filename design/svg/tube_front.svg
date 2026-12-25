@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="220" viewBox="0 0 180 220">
+  <!-- Thân ống quẻ (vẽ TRƯỚC các thẻ quẻ): che phần dưới thẻ, vành trước, hai đai vàng, đồng tiền cổ. -->
+  <defs>
+    <linearGradient id="body" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="170" y2="0">
+      <stop offset="0" stop-color="#6E0F14"/><stop offset="0.3" stop-color="#E4432B"/><stop offset="0.55" stop-color="#C1272D"/><stop offset="1" stop-color="#5C0C10"/>
+    </linearGradient>
+    <linearGradient id="band" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="170" y2="0">
+      <stop offset="0" stop-color="#B9852A"/><stop offset="0.35" stop-color="#FFE9A8"/><stop offset="1" stop-color="#9C6B1E"/>
+    </linearGradient>
+  </defs>
+  <path d="M10,22A80,18 0 0,0 170,22V200A80,18 0 0,1 10,200Z" fill="url(#body)"/>
+  <path d="M10,188A80,18 0 0,0 170,188V200A80,18 0 0,1 10,200Z" fill="#000000" fill-opacity="0.25"/>
+  <path d="M10,46A80,18 0 0,0 170,46V56A80,18 0 0,1 10,56Z" fill="url(#band)"/>
+  <path d="M10,160A80,18 0 0,0 170,160V168A80,18 0 0,1 10,168Z" fill="url(#band)"/>
+  <path d="M30,80H37V166H30Z" fill="#FFFFFF" fill-opacity="0.16"/>
+  <path d="M60,112A30,30 0 1,0 120,112A30,30 0 1,0 60,112Z" fill="#E8B84B"/>
+  <path d="M65,112A25,25 0 1,0 115,112A25,25 0 1,0 65,112Z" fill="#A81E24"/>
+  <path d="M74,112A16,16 0 1,0 106,112A16,16 0 1,0 74,112Z" fill="#FFCF3F"/>
+  <path d="M85,107H95V117H85Z" fill="#A81E24"/>
+  <path d="M10,22A80,18 0 0,0 170,22" fill="none" stroke="#FFE9A8" stroke-width="3"/>
+</svg>

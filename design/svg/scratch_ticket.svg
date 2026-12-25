@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="190" viewBox="0 0 300 190">
+  <!-- Phiếu cào lộc. Ô cào: x30..270, y64..168 (UI phủ lớp bạc đúng vùng này). -->
+  <defs>
+    <linearGradient id="paper" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="190">
+      <stop offset="0" stop-color="#FFF6E8"/><stop offset="1" stop-color="#FFE3B5"/>
+    </linearGradient>
+    <linearGradient id="head" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="52">
+      <stop offset="0" stop-color="#E4432B"/><stop offset="1" stop-color="#A81E24"/>
+    </linearGradient>
+  </defs>
+  <path d="M16,0H284A16,16 0 0,1 300,16V174A16,16 0 0,1 284,190H16A16,16 0 0,1 0,174V16A16,16 0 0,1 16,0Z" fill="url(#paper)"/>
+  <path d="M20,8H280A12,12 0 0,1 292,20V170A12,12 0 0,1 280,182H20A12,12 0 0,1 8,170V20A12,12 0 0,1 20,8Z" fill="none" stroke="#C1272D" stroke-width="3"/>
+  <path d="M22,14H278A8,8 0 0,1 286,22V52H14V22A8,8 0 0,1 22,14Z" fill="url(#head)"/>
+  <path d="M14,52H286V54.5H14Z" fill="#E8B84B"/>
+  <path d="M24,33A6,6 0 1,0 36,33A6,6 0 1,0 24,33Z" fill="#FFCF3F"/>
+  <path d="M28,31H32V35H28Z" fill="#A81E24"/>
+  <path d="M264,33A6,6 0 1,0 276,33A6,6 0 1,0 264,33Z" fill="#FFCF3F"/>
+  <path d="M268,31H272V35H268Z" fill="#A81E24"/>
+  <path d="M40,64H260A10,10 0 0,1 270,74V158A10,10 0 0,1 260,168H40A10,10 0 0,1 30,158V74A10,10 0 0,1 40,64Z" fill="#FFFDF8" stroke="#E8B84B" stroke-width="1.5"/>
+</svg>

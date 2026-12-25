@@ -27,7 +27,7 @@ internal fun TitleBlock(modifier: Modifier = Modifier) {
         )
         Spacer(Modifier.height(8.dp))
         Text(
-            text = "Bỏ lộc vào phong bao, xáo lên rồi mời cả nhà rút.",
+            text = "Rút phong bao, lắc quẻ hay cào phiếu: chọn cách lì xì cả nhà thích.",
             fontFamily = BeVietnamPro,
             fontWeight = FontWeight.Medium,
             fontSize = 15.sp,

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sinh từ design/svg/scratch_ticket.svg. Sửa SVG rồi chạy lại svg2vd. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="300dp" android:height="190dp"
+    android:viewportWidth="300" android:viewportHeight="190">
+    <path android:pathData="M16,0H284A16,16 0 0,1 300,16V174A16,16 0 0,1 284,190H16A16,16 0 0,1 0,174V16A16,16 0 0,1 16,0Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="0" android:endX="0" android:endY="190"><item android:offset="0" android:color="#FFF6E8"/><item android:offset="1" android:color="#FFE3B5"/></gradient></aapt:attr></path>
+    <path android:pathData="M20,8H280A12,12 0 0,1 292,20V170A12,12 0 0,1 280,182H20A12,12 0 0,1 8,170V20A12,12 0 0,1 20,8Z" android:strokeColor="#C1272D" android:strokeWidth="3"/>
+    <path android:pathData="M22,14H278A8,8 0 0,1 286,22V52H14V22A8,8 0 0,1 22,14Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="14" android:endX="0" android:endY="52"><item android:offset="0" android:color="#E4432B"/><item android:offset="1" android:color="#A81E24"/></gradient></aapt:attr></path>
+    <path android:pathData="M14,52H286V54.5H14Z" android:fillColor="#E8B84B"/>
+    <path android:pathData="M24,33A6,6 0 1,0 36,33A6,6 0 1,0 24,33Z" android:fillColor="#FFCF3F"/>
+    <path android:pathData="M28,31H32V35H28Z" android:fillColor="#A81E24"/>
+    <path android:pathData="M264,33A6,6 0 1,0 276,33A6,6 0 1,0 264,33Z" android:fillColor="#FFCF3F"/>
+    <path android:pathData="M268,31H272V35H268Z" android:fillColor="#A81E24"/>
+    <path android:pathData="M40,64H260A10,10 0 0,1 270,74V158A10,10 0 0,1 260,168H40A10,10 0 0,1 30,158V74A10,10 0 0,1 40,64Z" android:fillColor="#FFFDF8" android:strokeColor="#E8B84B" android:strokeWidth="1.5"/>
+</vector>

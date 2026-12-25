@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sinh từ design/svg/tube_front.svg. Sửa SVG rồi chạy lại svg2vd. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="180dp" android:height="220dp"
+    android:viewportWidth="180" android:viewportHeight="220">
+    <path android:pathData="M10,22A80,18 0 0,0 170,22V200A80,18 0 0,1 10,200Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="10" android:startY="0" android:endX="170" android:endY="0"><item android:offset="0" android:color="#6E0F14"/><item android:offset="0.3" android:color="#E4432B"/><item android:offset="0.55" android:color="#C1272D"/><item android:offset="1" android:color="#5C0C10"/></gradient></aapt:attr></path>
+    <path android:pathData="M10,188A80,18 0 0,0 170,188V200A80,18 0 0,1 10,200Z" android:fillColor="#000000" android:fillAlpha="0.25"/>
+    <path android:pathData="M10,46A80,18 0 0,0 170,46V56A80,18 0 0,1 10,56Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="10" android:startY="0" android:endX="170" android:endY="0"><item android:offset="0" android:color="#B9852A"/><item android:offset="0.35" android:color="#FFE9A8"/><item android:offset="1" android:color="#9C6B1E"/></gradient></aapt:attr></path>
+    <path android:pathData="M10,160A80,18 0 0,0 170,160V168A80,18 0 0,1 10,168Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="10" android:startY="0" android:endX="170" android:endY="0"><item android:offset="0" android:color="#B9852A"/><item android:offset="0.35" android:color="#FFE9A8"/><item android:offset="1" android:color="#9C6B1E"/></gradient></aapt:attr></path>
+    <path android:pathData="M30,80H37V166H30Z" android:fillColor="#FFFFFF" android:fillAlpha="0.16"/>
+    <path android:pathData="M60,112A30,30 0 1,0 120,112A30,30 0 1,0 60,112Z" android:fillColor="#E8B84B"/>
+    <path android:pathData="M65,112A25,25 0 1,0 115,112A25,25 0 1,0 65,112Z" android:fillColor="#A81E24"/>
+    <path android:pathData="M74,112A16,16 0 1,0 106,112A16,16 0 1,0 74,112Z" android:fillColor="#FFCF3F"/>
+    <path android:pathData="M85,107H95V117H85Z" android:fillColor="#A81E24"/>
+    <path android:pathData="M10,22A80,18 0 0,0 170,22" android:strokeColor="#FFE9A8" android:strokeWidth="3"/>
+</vector>

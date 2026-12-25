@@ -24,7 +24,7 @@ import kotlinx.coroutines.delay
 import quang.app.luckymoney.ui.theme.BeVietnamPro
 import quang.app.luckymoney.ui.theme.LxColors
 
-/** Nút chính: vàng đặc, chữ đỏ sẫm (tương phản ~6:1). Tên nút nói đúng việc kế tiếp: chuẩn bị phong bao. */
+/** Nút chính: vàng đặc, chữ đỏ sẫm (tương phản ~6:1). Nút dẫn sang màn chọn cách lì xì. */
 @Composable
 internal fun CtaSection(onOpen: () -> Unit) {
     Button(
@@ -33,6 +33,6 @@ internal fun CtaSection(onOpen: () -> Unit) {
         colors = ButtonDefaults.buttonColors(containerColor = LxColors.Gold, contentColor = Color(0xFF7E1418)),
         modifier = Modifier.fillMaxWidth().height(56.dp)
     ) {
-        Text("Chuẩn bị phong bao", fontFamily = BeVietnamPro, fontWeight = FontWeight.Bold, fontSize = 17.sp)
+        Text("Bắt đầu lì xì", fontFamily = BeVietnamPro, fontWeight = FontWeight.Bold, fontSize = 17.sp)
     }
 }

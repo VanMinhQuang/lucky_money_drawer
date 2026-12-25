@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sinh từ design/svg/stick.svg. Sửa SVG rồi chạy lại svg2vd. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="20dp" android:height="300dp"
+    android:viewportWidth="20" android:viewportHeight="300">
+    <path android:pathData="M2,8Q2,0 10,0Q18,0 18,8V294Q18,300 12,300H8Q2,300 2,294Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="2" android:startY="0" android:endX="18" android:endY="0"><item android:offset="0" android:color="#B5733A"/><item android:offset="0.45" android:color="#F2C98A"/><item android:offset="1" android:color="#A9672F"/></gradient></aapt:attr></path>
+    <path android:pathData="M2,8Q2,0 10,0Q18,0 18,8V58H2Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="0" android:endX="0" android:endY="58"><item android:offset="0" android:color="#E4432B"/><item android:offset="1" android:color="#A81E24"/></gradient></aapt:attr></path>
+    <path android:pathData="M2,58H18V64H2Z" android:fillColor="#E8B84B"/>
+    <path android:pathData="M4,30A6,6 0 1,0 16,30A6,6 0 1,0 4,30Z" android:fillColor="#FFE9A8"/>
+    <path android:pathData="M8,28H12V32H8Z" android:fillColor="#A81E24"/>
+    <path android:pathData="M2,140H18V142.5H2Z" android:fillColor="#7A4A1E" android:fillAlpha="0.55"/>
+    <path android:pathData="M2,220H18V222.5H2Z" android:fillColor="#7A4A1E" android:fillAlpha="0.55"/>
+    <path android:pathData="M5,66H7.5V292H5Z" android:fillColor="#FFFFFF" android:fillAlpha="0.28"/>
+</vector>
